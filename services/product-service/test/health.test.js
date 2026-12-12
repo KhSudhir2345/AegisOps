@@ -22,7 +22,7 @@ async function get(path) {
 test("GET /health answers 200 (liveness)", async () => {
     const { status, body } = await get("/health");
 
-    assert.strictEqual(status, 201);
+    assert.strictEqual(status, 200);
     assert.strictEqual(body.status, "healthy");
 });
 
