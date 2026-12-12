@@ -1,7 +1,7 @@
 const { classifyError } = require("../shared/observability");
 const pool = require("../config/db");
 
-// Add a new product
+// Add a new product to the AegisOps Catalog
 const createProduct = async (req, res) => {
     try {
         const { name, description, price, stock } = req.body;
