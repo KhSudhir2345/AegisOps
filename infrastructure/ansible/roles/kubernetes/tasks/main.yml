@@ -1,0 +1,44 @@
+---
+- name: Check Minikube status
+  ansible.builtin.command:
+    cmd: minikube status --format='{{ "{{" }}.Host{{ "}}" }}'
+  register: mk
+  changed_when: false
+  failed_when: false
+
+- name: Start Minikube if it is not running
+  ansible.builtin.command:
+    cmd: minikube start --driver=docker --cpus={{ minikube_cpus }} --memory={{ minikube_memory }}
+  when: mk.stdout | trim != "Running"
+
+- name: Verify Kubernetes API connectivity
+  ansible.builtin.command:
+    cmd: kubectl cluster-info
+  register: cluster_info
+  changed_when: false
+
+- name: Wait for application deployments
+  ansible.builtin.command:
+    cmd: kubectl wait --for=condition=Available deployment --all -n aegisops --timeout=180s
+  changed_when: false
+
+- name: Wait for PostgreSQL StatefulSet
+  ansible.builtin.command:
+    cmd: kubectl -n aegisops rollout status statefulset/postgres --timeout=180s
+  changed_when: false
+
+- name: Wait for AIOps deployments
+  ansible.builtin.command:
+    cmd: kubectl wait --for=condition=Available deployment --all -n aiops-system --timeout=180s
+  changed_when: false
+
+- name: Wait for Filebeat DaemonSet
+  ansible.builtin.command:
+    cmd: kubectl -n aiops-system rollout status daemonset/filebeat --timeout=180s
+  changed_when: false
+
+- name: Verify least-privilege Kubernetes RBAC
+  ansible.builtin.command:
+    cmd: scripts/k8s/verify-rbac.sh
+    chdir: "{{ project_dir }}"
+  changed_when: false

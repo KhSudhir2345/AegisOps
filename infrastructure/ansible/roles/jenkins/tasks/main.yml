@@ -1,0 +1,41 @@
+---
+- name: Build the Jenkins image
+  ansible.builtin.command:
+    cmd: docker build -t aegisops-jenkins jenkins
+    chdir: "{{ project_dir }}"
+  changed_when: false
+
+- name: Check whether Jenkins container exists
+  ansible.builtin.command:
+    cmd: docker ps -a --filter name=^aegisops-jenkins$ --format '{{ "{{" }}.Names{{ "}}" }}'
+  register: jenkins_container
+  changed_when: false
+
+- name: Get Docker socket information
+  ansible.builtin.stat:
+    path: /var/run/docker.sock
+  register: sock
+
+- name: Create Jenkins container if absent
+  ansible.builtin.command:
+    cmd: >-
+      docker run -d
+      --name aegisops-jenkins
+      --restart unless-stopped
+      -p 8090:8080
+      -p 50000:50000
+      -v jenkins_home:/var/jenkins_home
+      -v /var/run/docker.sock:/var/run/docker.sock
+      --group-add {{ sock.stat.gid }}
+      --network minikube
+      aegisops-jenkins
+  when: jenkins_container.stdout | trim == ""
+
+- name: Ensure Jenkins container is running
+  ansible.builtin.command:
+    cmd: docker start aegisops-jenkins
+  register: jenkins_start
+  changed_when: "'aegisops-jenkins' in jenkins_start.stdout"
+  failed_when:
+    - jenkins_start.rc != 0
+    - "'already running' not in jenkins_start.stderr"

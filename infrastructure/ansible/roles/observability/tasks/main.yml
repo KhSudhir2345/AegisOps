@@ -1,0 +1,31 @@
+---
+- name: Start the ELK stack
+  ansible.builtin.command:
+    cmd: docker compose -f docker-compose.logging.yml up -d
+    chdir: "{{ project_dir }}"
+  register: compose_logging
+  changed_when: "'Started' in compose_logging.stderr or 'Created' in compose_logging.stderr"
+
+- name: Wait until Elasticsearch responds
+  ansible.builtin.uri:
+    url: http://localhost:9200/_cluster/health
+    status_code: 200
+  register: es_health
+  until: es_health.status == 200
+  retries: 40
+  delay: 5
+
+- name: Wait until Kibana responds
+  ansible.builtin.uri:
+    url: http://localhost:5601/api/status
+    status_code: 200
+  register: kibana
+  until: kibana.status == 200
+  retries: 60
+  delay: 5
+
+- name: Install Elasticsearch templates and Kibana data views
+  ansible.builtin.command:
+    cmd: scripts/setup-elasticsearch.sh
+    chdir: "{{ project_dir }}"
+  changed_when: false

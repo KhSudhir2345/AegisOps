@@ -1,0 +1,24 @@
+---
+# Repeatable AegisOps environment setup on WSL2.
+
+- name: AegisOps environment
+  hosts: local
+  gather_facts: true
+
+  vars:
+    project_dir: "{{ playbook_dir }}/../.."
+    minikube_cpus: 4
+    minikube_memory: 4096
+
+  roles:
+    - role: prerequisites
+      tags: [prerequisites]
+
+    - role: observability
+      tags: [observability]
+
+    - role: kubernetes
+      tags: [kubernetes]
+
+    - role: jenkins
+      tags: [jenkins]
