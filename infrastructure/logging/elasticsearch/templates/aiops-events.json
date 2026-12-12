@@ -1,0 +1,124 @@
+{
+  "index_patterns": [
+    "aiops-anomalies*",
+    "aiops-incidents*",
+    "aiops-remediation-audit*"
+  ],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic_templates": [
+        {
+          "strings_as_keywords": {
+            "match_mapping_type": "string",
+            "mapping": {
+              "type": "keyword",
+              "ignore_above": 1024
+            }
+          }
+        }
+      ],
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "window_start": {
+          "type": "date"
+        },
+        "window_end": {
+          "type": "date"
+        },
+        "created_at": {
+          "type": "date"
+        },
+        "updated_at": {
+          "type": "date"
+        },
+        "score": {
+          "type": "float"
+        },
+        "confidence": {
+          "type": "float"
+        },
+        "contributing_features": {
+          "type": "object",
+          "enabled": false
+        },
+        "baseline": {
+          "type": "object",
+          "enabled": false
+        },
+        "observed": {
+          "type": "object",
+          "enabled": false
+        },
+        "detector_votes": {
+          "type": "object",
+          "enabled": false
+        },
+        "evidence": {
+          "type": "object",
+          "enabled": false
+        },
+        "timeline": {
+          "type": "object",
+          "enabled": false
+        },
+        "candidates": {
+          "type": "object",
+          "enabled": false
+        },
+        "parameters": {
+          "type": "object",
+          "enabled": false
+        },
+        "details": {
+          "type": "object",
+          "enabled": false
+        },
+        "incident": {
+          "type": "object",
+          "enabled": false
+        },
+        "anomalies": {
+          "type": "object",
+          "enabled": false
+        },
+        "rca": {
+          "type": "object",
+          "enabled": false
+        },
+        "hypotheses": {
+          "type": "object",
+          "enabled": false
+        },
+        "remediation": {
+          "type": "object",
+          "enabled": false
+        },
+        "action_target": {
+          "type": "object",
+          "enabled": false
+        },
+        "supporting_data": {
+          "type": "object",
+          "enabled": false
+        },
+        "iforest": {
+          "type": "object",
+          "enabled": false
+        },
+        "confirmed_facts": {
+          "type": "text"
+        },
+        "verification": {
+          "type": "object",
+          "enabled": false
+        }
+      }
+    }
+  }
+}

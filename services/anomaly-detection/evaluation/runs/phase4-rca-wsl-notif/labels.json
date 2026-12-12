@@ -1,0 +1,47 @@
+{
+  "run_id": "phase4-rca-wsl-notif",
+  "started_at": "2026-12-12T08:17:23.231716+00:00",
+  "labels": [
+    {
+      "scenario": "notification_only",
+      "rep": 1,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T08:21:23.232213+00:00",
+      "end": "2026-12-12T08:22:38.244466+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 2,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T08:25:08.258023+00:00",
+      "end": "2026-12-12T08:26:23.270561+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    }
+  ],
+  "window_seconds": 15,
+  "evaluation_started_at": "2026-12-12T08:21:23.232143+00:00",
+  "finished_at": "2026-12-12T08:28:53.278634+00:00"
+}

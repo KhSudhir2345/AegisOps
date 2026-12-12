@@ -1,0 +1,172 @@
+{
+  "run_id": "phase4-rca-2",
+  "started_at": "2026-12-09T16:39:12.700197+00:00",
+  "labels": [
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 1,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-09T16:51:22.791875+00:00",
+      "end": "2026-12-09T16:52:48.017729+00:00"
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 1,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-09T16:56:21.836952+00:00",
+      "end": "2026-12-09T16:57:39.544292+00:00"
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 1,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-09T17:00:09.548617+00:00",
+      "end": "2026-12-09T17:01:24.594852+00:00"
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 1,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-09T17:05:24.692968+00:00",
+      "end": "2026-12-09T17:06:39.721347+00:00"
+    },
+    {
+      "scenario": "payment_http_500",
+      "rep": 1,
+      "faults": {
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-09T17:11:11.452151+00:00",
+      "end": "2026-12-09T17:12:26.473756+00:00"
+    },
+    {
+      "scenario": "product_db_failure",
+      "rep": 1,
+      "faults": {
+        "product-service": {
+          "db_failure": true
+        }
+      },
+      "expect": {
+        "source": "product-service"
+      },
+      "start": "2026-12-09T17:15:31.447755+00:00",
+      "end": "2026-12-09T17:16:46.469854+00:00"
+    },
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 2,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-09T17:23:39.835296+00:00",
+      "end": "2026-12-09T17:25:02.787045+00:00"
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 2,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-09T17:30:56.334578+00:00",
+      "end": "2026-12-09T17:32:11.718695+00:00"
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 2,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-09T17:36:16.888091+00:00",
+      "end": "2026-12-09T17:37:31.911894+00:00"
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 2,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-09T17:41:19.775005+00:00",
+      "end": "2026-12-09T17:43:38.439754+00:00"
+    }
+  ],
+  "window_seconds": 15,
+  "evaluation_started_at": "2026-12-09T16:43:21.402682+00:00"
+}

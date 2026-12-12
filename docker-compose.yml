@@ -1,0 +1,297 @@
+services:
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: aiops-postgres
+
+    environment:
+      POSTGRES_DB: aiops_db
+      POSTGRES_USER: aiops_user
+      POSTGRES_PASSWORD: aiops_password
+
+    ports:
+      - "5432:5432"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aiops_user -d aiops_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: ./services/user-service
+
+    container_name: aiops-user-service
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3001/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    environment:
+      PORT: 3001
+      APP_VERSION: "1.0.0"
+      DEPLOY_ENV: compose
+      # Development-only runtime fault control (PUT/DELETE /admin/faults).
+      # All faults are disabled at start-up.
+      FAULT_ADMIN_ENABLED: "true"
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: aiops_db
+      DB_USER: aiops_user
+      DB_PASSWORD: aiops_password
+
+    ports:
+      - "3001:3001"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  product-service:
+    build:
+      context: ./services/product-service
+
+    container_name: aiops-product-service
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3002/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    environment:
+      PORT: 3002
+      APP_VERSION: "1.0.0"
+      DEPLOY_ENV: compose
+      # Development-only runtime fault control (PUT/DELETE /admin/faults).
+      # All faults are disabled at start-up.
+      FAULT_ADMIN_ENABLED: "true"
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: aiops_db
+      DB_USER: aiops_user
+      DB_PASSWORD: aiops_password
+
+    ports:
+      - "3002:3002"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  payment-service:
+    build:
+      context: ./services/payment-service
+
+    container_name: aiops-payment-service
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3003/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    environment:
+      PORT: 3003
+      APP_VERSION: "1.0.0"
+      DEPLOY_ENV: compose
+      # Development-only runtime fault control (PUT/DELETE /admin/faults).
+      # All faults are disabled at start-up.
+      FAULT_ADMIN_ENABLED: "true"
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: aiops_db
+      DB_USER: aiops_user
+      DB_PASSWORD: aiops_password
+
+      # Normal simulated provider latency (not a fault).
+      PAYMENT_PROCESSING_MS: 50
+
+    ports:
+      - "3003:3003"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+
+    container_name: aiops-notification-service
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3004/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    environment:
+      PORT: 3004
+      APP_VERSION: "1.0.0"
+      DEPLOY_ENV: compose
+      # Development-only runtime fault control (PUT/DELETE /admin/faults).
+      # All faults are disabled at start-up.
+      FAULT_ADMIN_ENABLED: "true"
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: aiops_db
+      DB_USER: aiops_user
+      DB_PASSWORD: aiops_password
+
+    ports:
+      - "3004:3004"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  order-service:
+    build:
+      context: ./services/order-service
+
+    container_name: aiops-order-service
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3005/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    environment:
+      PORT: 3005
+      APP_VERSION: "1.0.0"
+      DEPLOY_ENV: compose
+      # Development-only runtime fault control (PUT/DELETE /admin/faults).
+      # All faults are disabled at start-up.
+      FAULT_ADMIN_ENABLED: "true"
+
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: aiops_db
+      DB_USER: aiops_user
+      DB_PASSWORD: aiops_password
+
+      USER_SERVICE_URL: http://user-service:3001
+      PRODUCT_SERVICE_URL: http://product-service:3002
+      PAYMENT_SERVICE_URL: http://payment-service:3003
+      NOTIFICATION_SERVICE_URL: http://notification-service:3004
+
+    ports:
+      - "3005:3005"
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+      product-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
+      notification-service:
+        condition: service_started
+
+    restart: unless-stopped
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+
+    container_name: aiops-api-gateway
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+    environment:
+      PORT: 3000
+      APP_VERSION: "1.0.0"
+      DEPLOY_ENV: compose
+      # Development-only runtime fault control (PUT/DELETE /admin/faults).
+      # All faults are disabled at start-up.
+      FAULT_ADMIN_ENABLED: "true"
+
+      USER_SERVICE_URL: http://user-service:3001
+      PRODUCT_SERVICE_URL: http://product-service:3002
+      PAYMENT_SERVICE_URL: http://payment-service:3003
+      NOTIFICATION_SERVICE_URL: http://notification-service:3004
+      ORDER_SERVICE_URL: http://order-service:3005
+
+    ports:
+      - "3000:3000"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    depends_on:
+      user-service:
+        condition: service_started
+      product-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
+      notification-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+
+    restart: unless-stopped
+volumes:
+  postgres_data:

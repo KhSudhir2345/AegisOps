@@ -1,0 +1,549 @@
+{
+  "run_id": "phase4-rca-final",
+  "started_at": "2026-12-12T09:01:38.092329+00:00",
+  "labels": [
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 1,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T09:05:38.092920+00:00",
+      "end": "2026-12-12T09:06:53.105896+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 1,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T09:09:23.107439+00:00",
+      "end": "2026-12-12T09:10:38.118777+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 1,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-12T09:13:08.120899+00:00",
+      "end": "2026-12-12T09:14:23.134145+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 1,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-12T09:16:53.137014+00:00",
+      "end": "2026-12-12T09:18:08.151166+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_http_500",
+      "rep": 1,
+      "faults": {
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T09:20:38.154731+00:00",
+      "end": "2026-12-12T09:21:53.165948+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "product_db_failure",
+      "rep": 1,
+      "faults": {
+        "product-service": {
+          "db_failure": true
+        }
+      },
+      "expect": {
+        "source": "product-service"
+      },
+      "start": "2026-12-12T09:24:23.169716+00:00",
+      "end": "2026-12-12T09:25:38.181803+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 2,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T09:28:08.186423+00:00",
+      "end": "2026-12-12T09:29:23.197781+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 2,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T09:31:53.202927+00:00",
+      "end": "2026-12-12T09:33:08.220442+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 2,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-12T09:35:38.225038+00:00",
+      "end": "2026-12-12T09:36:53.302221+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 2,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-12T09:39:23.307516+00:00",
+      "end": "2026-12-12T09:40:38.340076+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_http_500",
+      "rep": 2,
+      "faults": {
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T09:43:08.347226+00:00",
+      "end": "2026-12-12T09:44:23.363643+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "product_db_failure",
+      "rep": 2,
+      "faults": {
+        "product-service": {
+          "db_failure": true
+        }
+      },
+      "expect": {
+        "source": "product-service"
+      },
+      "start": "2026-12-12T09:46:53.371057+00:00",
+      "end": "2026-12-12T09:48:08.388786+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 3,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T09:50:38.432038+00:00",
+      "end": "2026-12-12T09:51:53.442608+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 3,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T09:54:23.451623+00:00",
+      "end": "2026-12-12T09:55:38.465991+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 3,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-12T09:58:08.475157+00:00",
+      "end": "2026-12-12T09:59:23.498835+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 3,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-12T10:01:53.508695+00:00",
+      "end": "2026-12-12T10:03:08.523031+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_http_500",
+      "rep": 3,
+      "faults": {
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T10:05:38.533480+00:00",
+      "end": "2026-12-12T10:06:53.544864+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "product_db_failure",
+      "rep": 3,
+      "faults": {
+        "product-service": {
+          "db_failure": true
+        }
+      },
+      "expect": {
+        "source": "product-service"
+      },
+      "start": "2026-12-12T10:09:23.556224+00:00",
+      "end": "2026-12-12T10:10:38.576054+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 4,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T10:13:08.588169+00:00",
+      "end": "2026-12-12T10:14:23.600586+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 4,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T10:16:53.613304+00:00",
+      "end": "2026-12-12T10:18:08.624924+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 4,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-12T10:20:38.636419+00:00",
+      "end": "2026-12-12T10:21:53.648589+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 4,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-12T10:24:23.660796+00:00",
+      "end": "2026-12-12T10:25:38.673140+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_http_500",
+      "rep": 4,
+      "faults": {
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T10:28:08.686798+00:00",
+      "end": "2026-12-12T10:29:23.697749+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "product_db_failure",
+      "rep": 4,
+      "faults": {
+        "product-service": {
+          "db_failure": true
+        }
+      },
+      "expect": {
+        "source": "product-service"
+      },
+      "start": "2026-12-12T10:31:53.710566+00:00",
+      "end": "2026-12-12T10:33:08.722119+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_latency_timeouts",
+      "rep": 5,
+      "faults": {
+        "payment-service": {
+          "latency_ms": 6000
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T10:35:38.736799+00:00",
+      "end": "2026-12-12T10:36:53.748236+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "notification_only",
+      "rep": 5,
+      "faults": {
+        "notification-service": {
+          "error_rate": 0.9
+        }
+      },
+      "expect": {
+        "source": "notification-service",
+        "not_blamed": [
+          "payment-service"
+        ]
+      },
+      "start": "2026-12-12T10:39:23.763393+00:00",
+      "end": "2026-12-12T10:40:38.773512+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "unrelated_two_services",
+      "rep": 5,
+      "faults": {
+        "user-service": {
+          "error_rate": 0.9
+        },
+        "notification-service": {
+          "latency_ms": 2500
+        }
+      },
+      "expect": {
+        "separate_incidents": [
+          "user-service",
+          "notification-service"
+        ]
+      },
+      "start": "2026-12-12T10:43:08.788457+00:00",
+      "end": "2026-12-12T10:44:23.801580+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "conflicting_origins",
+      "rep": 5,
+      "faults": {
+        "order-service": {
+          "error_rate": 0.4
+        },
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "uncertain": true
+      },
+      "start": "2026-12-12T10:46:53.818262+00:00",
+      "end": "2026-12-12T10:48:08.831253+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "payment_http_500",
+      "rep": 5,
+      "faults": {
+        "payment-service": {
+          "error_rate": 0.6
+        }
+      },
+      "expect": {
+        "source": "payment-service"
+      },
+      "start": "2026-12-12T10:50:38.848752+00:00",
+      "end": "2026-12-12T10:51:53.861620+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    },
+    {
+      "scenario": "product_db_failure",
+      "rep": 5,
+      "faults": {
+        "product-service": {
+          "db_failure": true
+        }
+      },
+      "expect": {
+        "source": "product-service"
+      },
+      "start": "2026-12-12T10:54:23.878841+00:00",
+      "end": "2026-12-12T10:55:38.890877+00:00",
+      "attempt": 1,
+      "host_stalls": []
+    }
+  ],
+  "window_seconds": 15,
+  "evaluation_started_at": "2026-12-12T09:05:38.092867+00:00",
+  "finished_at": "2026-12-12T10:58:08.901103+00:00"
+}

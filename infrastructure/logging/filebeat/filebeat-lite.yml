@@ -1,0 +1,62 @@
+# LITE log pipeline: Filebeat -> Elasticsearch directly (no Logstash).
+# Reproduces logstash/pipeline/logstash.conf exactly, so the index
+# (aiops-logs-v2-*), its template and every field the AIOps engine reads
+# (app.*, log_source, infra.*) stay identical. Saves one JVM (~600 MB RAM).
+filebeat.inputs:
+  - type: filestream
+    id: docker-container-logs
+    paths:
+      - /var/lib/docker/containers/*/*-json.log
+    parsers:
+      - container:
+          stream: all
+          format: docker
+    prospector.scanner.check_interval: 2s
+    backoff.init: 250ms
+    backoff.max: 1s
+    close.on_state_change.inactive: 30m
+
+processors:
+  - add_docker_metadata:
+      host: "unix:///var/run/docker.sock"
+  - drop_event:
+      when:
+        equals:
+          container.name: "aiops-filebeat"
+  # --- same routing as logstash.conf ---
+  - decode_json_fields:
+      fields: ["message"]
+      target: "parsed"
+      process_array: false
+      max_depth: 10
+      add_error_key: false
+  - if:
+      has_fields: ["parsed.platform"]
+    then:
+      - rename:
+          fields: [{ from: "parsed", to: "app" }]
+      - add_fields: { target: "", fields: { log_source: application } }
+    else:
+      - if:
+          has_fields: ["parsed"]
+        then:
+          - rename:
+              fields: [{ from: "parsed", to: "infra" }]
+          - add_fields: { target: "", fields: { log_source: infrastructure } }
+        else:
+          - add_fields: { target: "", fields: { log_source: plain } }
+
+queue.mem:
+  events: 4096
+  flush.min_events: 1
+  flush.timeout: 1s
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "aiops-logs-v2-%{+yyyy.MM.dd}"
+
+# The index template is installed by scripts/setup-elasticsearch.sh.
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+logging.level: info

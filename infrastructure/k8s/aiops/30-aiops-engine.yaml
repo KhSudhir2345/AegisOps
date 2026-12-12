@@ -1,0 +1,68 @@
+# Phase 3 + 4: anomaly detection and probable RCA. It only READS logs and
+# metrics; it has no Kubernetes API credentials at all
+# (automountServiceAccountToken: false), so it cannot act on the cluster.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: aiops-engine-data
+  namespace: aiops-system
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests: { storage: 1Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aiops-engine
+  namespace: aiops-system
+spec:
+  type: NodePort
+  selector: { app: aiops-engine }
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30800
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aiops-engine
+  namespace: aiops-system
+  labels: { app: aiops-engine }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: aiops-engine }
+  template:
+    metadata:
+      labels: { app: aiops-engine, version: "1.0.0" }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { fsGroup: 10001 }
+      containers:
+        - name: aiops-engine
+          image: aegisops/aiops-engine:1.0.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - { name: DEPLOY_ENV, value: k8s }
+            - { name: ELASTICSEARCH_URL, value: "http://host.minikube.internal:9200" }
+            - { name: PROMETHEUS_URL, value: "http://prometheus:9090" }
+            - { name: DATA_DIR, value: /data }
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: aiops-engine-data }

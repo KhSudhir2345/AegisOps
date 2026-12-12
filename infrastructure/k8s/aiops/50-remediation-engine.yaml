@@ -1,0 +1,156 @@
+# Phase 5: remediation decision engine (separate service, the only
+# component with Kubernetes permissions - see 40-remediation-rbac.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: remediation-policy
+  namespace: aiops-system
+data:
+  policy.yaml: |
+    # AegisOps remediation policy (Phase 5.2).
+    # The remediation engine maps a Phase 4 incident to ONE of these allowlisted
+    # actions. Nothing else can be executed: the detector and RCA modules never
+    # call Kubernetes, and this engine only knows the actions implemented in
+    # app/actions.py (rollback_deployment, delete_pod, rollout_restart, scale_up).
+
+    settings:
+      cooldown_seconds: 300            # max one action per service per 5 min (env: COOLDOWN_SECONDS)
+      max_attempts_per_incident: 2     # then escalate
+      approval_timeout_seconds: 900    # pending approvals expire -> escalate
+      uncertain_decision_delay_seconds: 60   # let RCA settle before escalating an uncertain incident
+      # Only these Deployments in the application namespace may ever be touched.
+      allowed_deployments:
+        - api-gateway
+        - user-service
+        - product-service
+        - order-service
+        - payment-service
+        - notification-service
+      verification:
+        rollout_timeout_seconds: 150
+        stabilization_seconds: 30      # ~2 detection windows
+        measurement_window_seconds: 30
+        max_measurement_attempts: 3
+        min_requests: 3
+        max_error_rate: 0.05           # or 2 x baseline, whichever is higher
+        latency_factor: 2.0            # p95 must be <= max(2 x baseline, floor)
+        latency_floor_ms: 1000
+      scaling:
+        min_replicas: 1
+        max_replicas: 5
+        step: 1
+
+    rules:
+      - name: rollback-bad-release
+        match: { category: bad_release, min_confidence: 0.75 }
+        actions: [rollback_deployment]
+        requires_approval: false
+
+      - name: rollback-bad-release-needs-approval
+        match: { category: bad_release, min_confidence: 0.5 }
+        actions: [rollback_deployment]
+        requires_approval: true
+
+      - name: replace-unhealthy-replica
+        match: { category: unhealthy_replica, min_confidence: 0.6 }
+        actions: [delete_pod, rollout_restart]
+        requires_approval: false
+
+      - name: bounded-scale-up
+        match: { category: resource_pressure, min_confidence: 0.5 }
+        actions: [scale_up]
+        limits: { max_replicas: 5 }
+        requires_approval: false
+
+      # Anything else (unknown / uncertain / dependency failures ...) goes to a human.
+      - default: escalate
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: remediation-config
+  namespace: aiops-system
+data:
+  AUTO_REMEDIATION_ENABLED: "true"   # kill switch
+  DRY_RUN: "false"
+  COOLDOWN_SECONDS: "300"          # policy default (120 s was shorter than one detect->remediate->detect cycle, ~135-150 s, so a cooldown violation could never occur)
+  TARGET_NAMESPACE: aegisops
+  DEPLOY_ENV: k8s
+  AIOPS_ENGINE_URL: http://aiops-engine:8000
+  PROMETHEUS_URL: http://prometheus:9090
+  ELASTICSEARCH_URL: http://host.minikube.internal:9200
+  NOTIFICATION_URL: http://notification-service.aegisops:3004
+  OPS_USER_ID: "1"
+  POLICY_FILE: /etc/remediation/policy.yaml
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: remediation-engine-data
+  namespace: aiops-system
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests: { storage: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: remediation-engine
+  namespace: aiops-system
+spec:
+  type: NodePort
+  selector: { app: remediation-engine }
+  ports:
+    - port: 8001
+      targetPort: 8001
+      nodePort: 30801
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: remediation-engine
+  namespace: aiops-system
+  labels: { app: remediation-engine }
+spec:
+  replicas: 1                      # single decision maker: one action at a time
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: remediation-engine }
+  template:
+    metadata:
+      labels: { app: remediation-engine, version: "1.0.0" }
+    spec:
+      serviceAccountName: remediation-engine
+      securityContext: { fsGroup: 10001 }
+      containers:
+        - name: remediation-engine
+          image: aegisops/remediation-engine:1.0.0
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: { name: remediation-config }
+          env:
+            - { name: DATA_DIR, value: /data }
+          ports:
+            - containerPort: 8001
+          readinessProbe:
+            httpGet: { path: /health, port: 8001 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8001 }
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+            - { name: policy, mountPath: /etc/remediation }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: remediation-engine-data }
+        - name: policy
+          configMap: { name: remediation-policy }

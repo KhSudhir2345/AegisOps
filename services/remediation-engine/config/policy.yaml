@@ -1,0 +1,57 @@
+# AegisOps remediation policy (Phase 5.2).
+# The remediation engine maps a Phase 4 incident to ONE of these allowlisted
+# actions. Nothing else can be executed: the detector and RCA modules never
+# call Kubernetes, and this engine only knows the actions implemented in
+# app/actions.py (rollback_deployment, delete_pod, rollout_restart, scale_up).
+
+settings:
+  cooldown_seconds: 300            # max one action per service per 5 min (env: COOLDOWN_SECONDS)
+  max_attempts_per_incident: 2     # then escalate
+  approval_timeout_seconds: 900    # pending approvals expire -> escalate
+  uncertain_decision_delay_seconds: 60   # let RCA settle before escalating an uncertain incident
+  # Only these Deployments in the application namespace may ever be touched.
+  allowed_deployments:
+    - api-gateway
+    - user-service
+    - product-service
+    - order-service
+    - payment-service
+    - notification-service
+  verification:
+    rollout_timeout_seconds: 150
+    stabilization_seconds: 30      # ~2 detection windows
+    measurement_window_seconds: 30
+    max_measurement_attempts: 3
+    min_requests: 3
+    max_error_rate: 0.05           # or 2 x baseline, whichever is higher
+    latency_factor: 2.0            # p95 must be <= max(2 x baseline, floor)
+    latency_floor_ms: 1000
+  scaling:
+    min_replicas: 1
+    max_replicas: 5
+    step: 1
+
+rules:
+  - name: rollback-bad-release
+    match: { category: bad_release, min_confidence: 0.75 }
+    actions: [rollback_deployment]
+    requires_approval: false
+
+  - name: rollback-bad-release-needs-approval
+    match: { category: bad_release, min_confidence: 0.5 }
+    actions: [rollback_deployment]
+    requires_approval: true
+
+  - name: replace-unhealthy-replica
+    match: { category: unhealthy_replica, min_confidence: 0.6 }
+    actions: [delete_pod, rollout_restart]
+    requires_approval: false
+
+  - name: bounded-scale-up
+    match: { category: resource_pressure, min_confidence: 0.5 }
+    actions: [scale_up]
+    limits: { max_replicas: 5 }
+    requires_approval: false
+
+  # Anything else (unknown / uncertain / dependency failures ...) goes to a human.
+  - default: escalate

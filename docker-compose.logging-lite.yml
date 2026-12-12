@@ -1,0 +1,59 @@
+# LITE logging stack: Elasticsearch + Filebeat (direct), no Logstash.
+# Use INSTEAD of docker-compose.logging.yml on low-resource machines:
+#   docker compose -f docker-compose.logging.yml stop logstash filebeat   # if the full stack ran
+#   docker compose -f docker-compose.logging-lite.yml up -d elasticsearch filebeat
+#   scripts/setup-elasticsearch.sh
+# Same index (aiops-logs-v2-*), same fields: nothing else changes.
+services:
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    container_name: aiops-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+      - ./infrastructure/logging/elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    restart: unless-stopped
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    container_name: aiops-kibana
+    ports:
+      - "5601:5601"
+    volumes:
+      - ./infrastructure/logging/kibana/config/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+    depends_on:
+      - elasticsearch
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    restart: unless-stopped
+
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.17.0
+    container_name: aiops-filebeat
+    user: root
+    volumes:
+      - ./infrastructure/logging/filebeat/filebeat-lite.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - filebeat_data:/usr/share/filebeat/data
+    command: ["-e", "--strict.perms=false"]
+    depends_on:
+      - elasticsearch
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    restart: unless-stopped
+
+volumes:
+  elasticsearch_data:
+  filebeat_data:

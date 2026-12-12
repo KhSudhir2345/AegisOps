@@ -1,0 +1,326 @@
+[
+    {
+        "service": "api-gateway",
+        "window_start": "2026-12-07T11:26:00+00:00",
+        "window_end": "2026-12-07T11:26:30+00:00",
+        "features": {
+            "total_log_count": 31,
+            "error_count": 0,
+            "warning_count": 0,
+            "info_count": 31,
+            "debug_count": 0,
+            "trace_count": 0,
+            "unknown_count": 0,
+            "log_error_rate": 0.0,
+            "http_request_count": 31,
+            "http_error_count": 2,
+            "http_error_rate_logs": 0.0645,
+            "avg_response_time_ms": 353.323,
+            "p95_response_time_ms": 1080.5,
+            "status_class_counts": {
+                "2xx": 29,
+                "3xx": 0,
+                "4xx": 2,
+                "5xx": 0,
+                "other": 0
+            },
+            "log_level_counts": {
+                "error": 0,
+                "warning": 0,
+                "info": 31,
+                "debug": 0,
+                "trace": 0,
+                "unknown": 0
+            },
+            "request_count_estimated": 10.842,
+            "request_rate": 0.361404,
+            "error_count_estimated": 0.632,
+            "prometheus_error_rate": 0.021053,
+            "avg_latency_ms": 193.298,
+            "p50_latency_ms": 6.371,
+            "p95_latency_ms": 2070.833,
+            "cpu_cores": 0.009358,
+            "memory_usage_bytes": 32468992.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "ingestion_delay_seconds": 15,
+            "sources": [
+                "elasticsearch",
+                "prometheus"
+            ],
+            "prometheus_rate_calculation_range": "5m",
+            "prometheus_count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "service": "user-service",
+        "window_start": "2026-12-07T11:26:00+00:00",
+        "window_end": "2026-12-07T11:26:30+00:00",
+        "features": {
+            "total_log_count": 15,
+            "error_count": 0,
+            "warning_count": 0,
+            "info_count": 15,
+            "debug_count": 0,
+            "trace_count": 0,
+            "unknown_count": 0,
+            "log_error_rate": 0.0,
+            "http_request_count": 15,
+            "http_error_count": 0,
+            "http_error_rate_logs": 0.0,
+            "avg_response_time_ms": 2.533,
+            "p95_response_time_ms": 4.0,
+            "status_class_counts": {
+                "2xx": 15,
+                "3xx": 0,
+                "4xx": 0,
+                "5xx": 0,
+                "other": 0
+            },
+            "log_level_counts": {
+                "error": 0,
+                "warning": 0,
+                "info": 15,
+                "debug": 0,
+                "trace": 0,
+                "unknown": 0
+            },
+            "request_count_estimated": 3.789,
+            "request_rate": 0.126316,
+            "error_count_estimated": 0.0,
+            "prometheus_error_rate": 0.0,
+            "avg_latency_ms": 4.036,
+            "p50_latency_ms": 2.727,
+            "p95_latency_ms": 13.0,
+            "cpu_cores": 0.008925,
+            "memory_usage_bytes": 39792640.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "ingestion_delay_seconds": 15,
+            "sources": [
+                "elasticsearch",
+                "prometheus"
+            ],
+            "prometheus_rate_calculation_range": "5m",
+            "prometheus_count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "service": "product-service",
+        "window_start": "2026-12-07T11:26:00+00:00",
+        "window_end": "2026-12-07T11:26:30+00:00",
+        "features": {
+            "total_log_count": 17,
+            "error_count": 0,
+            "warning_count": 0,
+            "info_count": 17,
+            "debug_count": 0,
+            "trace_count": 0,
+            "unknown_count": 0,
+            "log_error_rate": 0.0,
+            "http_request_count": 17,
+            "http_error_count": 0,
+            "http_error_rate_logs": 0.0,
+            "avg_response_time_ms": 2.706,
+            "p95_response_time_ms": 5.0,
+            "status_class_counts": {
+                "2xx": 17,
+                "3xx": 0,
+                "4xx": 0,
+                "5xx": 0,
+                "other": 0
+            },
+            "log_level_counts": {
+                "error": 0,
+                "warning": 0,
+                "info": 17,
+                "debug": 0,
+                "trace": 0,
+                "unknown": 0
+            },
+            "request_count_estimated": 5.263,
+            "request_rate": 0.175439,
+            "error_count_estimated": 0.0,
+            "prometheus_error_rate": 0.0,
+            "avg_latency_ms": 3.434,
+            "p50_latency_ms": 2.841,
+            "p95_latency_ms": 8.5,
+            "cpu_cores": 0.008689,
+            "memory_usage_bytes": 31199232.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "ingestion_delay_seconds": 15,
+            "sources": [
+                "elasticsearch",
+                "prometheus"
+            ],
+            "prometheus_rate_calculation_range": "5m",
+            "prometheus_count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "service": "order-service",
+        "window_start": "2026-12-07T11:26:00+00:00",
+        "window_end": "2026-12-07T11:26:30+00:00",
+        "features": {
+            "total_log_count": 15,
+            "error_count": 0,
+            "warning_count": 0,
+            "info_count": 15,
+            "debug_count": 0,
+            "trace_count": 0,
+            "unknown_count": 0,
+            "log_error_rate": 0.0,
+            "http_request_count": 15,
+            "http_error_count": 0,
+            "http_error_rate_logs": 0.0,
+            "avg_response_time_ms": 719.4,
+            "p95_response_time_ms": 1123.4,
+            "status_class_counts": {
+                "2xx": 15,
+                "3xx": 0,
+                "4xx": 0,
+                "5xx": 0,
+                "other": 0
+            },
+            "log_level_counts": {
+                "error": 0,
+                "warning": 0,
+                "info": 15,
+                "debug": 0,
+                "trace": 0,
+                "unknown": 0
+            },
+            "request_count_estimated": 3.263,
+            "request_rate": 0.108772,
+            "error_count_estimated": 0.105,
+            "prometheus_error_rate": 0.003509,
+            "avg_latency_ms": 623.412,
+            "p50_latency_ms": 1208.333,
+            "p95_latency_ms": 2370.833,
+            "cpu_cores": 0.009669,
+            "memory_usage_bytes": 56967168.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "ingestion_delay_seconds": 15,
+            "sources": [
+                "elasticsearch",
+                "prometheus"
+            ],
+            "prometheus_rate_calculation_range": "5m",
+            "prometheus_count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "service": "payment-service",
+        "window_start": "2026-12-07T11:26:00+00:00",
+        "window_end": "2026-12-07T11:26:30+00:00",
+        "features": {
+            "total_log_count": 10,
+            "error_count": 0,
+            "warning_count": 0,
+            "info_count": 10,
+            "debug_count": 0,
+            "trace_count": 0,
+            "unknown_count": 0,
+            "log_error_rate": 0.0,
+            "http_request_count": 10,
+            "http_error_count": 0,
+            "http_error_rate_logs": 0.0,
+            "avg_response_time_ms": 1032.5,
+            "p95_response_time_ms": 1106.45,
+            "status_class_counts": {
+                "2xx": 10,
+                "3xx": 0,
+                "4xx": 0,
+                "5xx": 0,
+                "other": 0
+            },
+            "log_level_counts": {
+                "error": 0,
+                "warning": 0,
+                "info": 10,
+                "debug": 0,
+                "trace": 0,
+                "unknown": 0
+            },
+            "request_count_estimated": 1.895,
+            "request_rate": 0.063159,
+            "error_count_estimated": 0.105,
+            "prometheus_error_rate": 0.003509,
+            "avg_latency_ms": 1005.855,
+            "p50_latency_ms": 1750.0,
+            "p95_latency_ms": 2425.0,
+            "cpu_cores": 0.009042,
+            "memory_usage_bytes": 82718720.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "ingestion_delay_seconds": 15,
+            "sources": [
+                "elasticsearch",
+                "prometheus"
+            ],
+            "prometheus_rate_calculation_range": "5m",
+            "prometheus_count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "service": "notification-service",
+        "window_start": "2026-12-07T11:26:00+00:00",
+        "window_end": "2026-12-07T11:26:30+00:00",
+        "features": {
+            "total_log_count": 12,
+            "error_count": 0,
+            "warning_count": 0,
+            "info_count": 12,
+            "debug_count": 0,
+            "trace_count": 0,
+            "unknown_count": 0,
+            "log_error_rate": 0.0,
+            "http_request_count": 12,
+            "http_error_count": 0,
+            "http_error_rate_logs": 0.0,
+            "avg_response_time_ms": 5.917,
+            "p95_response_time_ms": 9.35,
+            "status_class_counts": {
+                "2xx": 12,
+                "3xx": 0,
+                "4xx": 0,
+                "5xx": 0,
+                "other": 0
+            },
+            "log_level_counts": {
+                "error": 0,
+                "warning": 0,
+                "info": 12,
+                "debug": 0,
+                "trace": 0,
+                "unknown": 0
+            },
+            "request_count_estimated": 3.579,
+            "request_rate": 0.119299,
+            "error_count_estimated": 0.0,
+            "prometheus_error_rate": 0.0,
+            "avg_latency_ms": 5.503,
+            "p50_latency_ms": 3.696,
+            "p95_latency_ms": 16.5,
+            "cpu_cores": 0.008611,
+            "memory_usage_bytes": 29954048.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "ingestion_delay_seconds": 15,
+            "sources": [
+                "elasticsearch",
+                "prometheus"
+            ],
+            "prometheus_rate_calculation_range": "5m",
+            "prometheus_count_type": "estimated_from_rate"
+        }
+    }
+]

@@ -1,0 +1,28 @@
+# Dependencies and environments
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.npm-cache/
+
+# Local secrets
+.env
+**/.env
+
+# Runtime data and large experiment output
+services/anomaly-detection/data/
+services/anomaly-detection/evaluation/runs/*/windows_*.jsonl
+services/anomaly-detection/evaluation/runs/*/engine.log
+*.console.log
+reports/
+
+# Editor / tool files
+*.swp
+.idea/
+.vscode/
+claude-memory/
+
+# Kubernetes credentials
+kubeconfig*

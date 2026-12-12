@@ -1,0 +1,116 @@
+# AegisOps AIOps engine configuration (Phase 3 detection + Phase 4 RCA).
+# Environment variables override the values marked (env: NAME).
+
+services:
+  - api-gateway
+  - user-service
+  - product-service
+  - order-service
+  - payment-service
+  - notification-service
+
+# ---------------------------------------------------------------------------
+# Service dependency map (caller -> callees). propagates_failure: false marks a
+# best-effort call whose failure does not fail the caller (order -> notification).
+# ---------------------------------------------------------------------------
+dependencies:
+  api-gateway:
+    - { service: user-service }
+    - { service: product-service }
+    - { service: order-service }
+    - { service: payment-service }
+    - { service: notification-service }
+  order-service:
+    - { service: user-service }
+    - { service: product-service }
+    - { service: payment-service }
+    - { service: notification-service, propagates_failure: false }
+
+detection:
+  # Freeze guard: if the engine's own host was frozen (VM paused, long swap/GC
+  # pause), windows overlapping the freeze (+ grace for the delayed-request
+  # burst) are recorded but not judged, and kept out of the baselines.
+  stall_guard: { enabled: true, threshold_seconds: 5, grace_seconds: 20 }
+  window_seconds: 15            # (env: WINDOW_SIZE)
+  ingestion_delay_seconds: 8    # (env: INGESTION_DELAY)
+  history_windows: 80           # rolling baseline length (80 x 15 s = 20 min)
+  min_history: 12               # windows required before statistical detectors vote
+  min_requests_for_rates: 5     # noise control: rate features need >= N requests
+  min_requests_for_latency: 3
+  min_event_count: 3            # noise control: count features need >= N events
+  consecutive_for_escalation: 2 # N consecutive anomalous windows raise severity
+  min_detectors_agree: 2        # ensemble: >= N detectors, or the threshold rule
+  release_baseline_after: 40    # stop excluding a persistent level shift after N windows
+
+  zscore_k: 3.0
+  mad_k: 3.5
+  ewma_alpha: 0.3
+  ewma_L: 3.0
+  roc_k: 4.0
+
+  thresholds:
+    server_error_rate: 0.20
+    latency_p95_ms: 1500
+    timeout_count: 3
+    db_error_count: 3
+    cpu_cores: 0.80
+
+  # Practical significance: a statistical vote only counts when the value also
+  # moved at least this much from the baseline median (a 3-sigma move from
+  # 100 ms to 300 ms is statistically unusual but not an incident).
+  min_change:
+    server_error_rate: 0.08
+    error_log_count: 3
+    latency_p95_ms: 250
+    timeout_count: 2
+    downstream_error_count: 3
+    db_error_count: 2
+    cpu_cores: 0.15
+    memory_mb: 60
+    new_template_count: 1
+
+  # Minimum spread used as standard deviation when the baseline is (almost)
+  # constant, so a single stray error cannot produce an infinite z-score.
+  std_floor:
+    server_error_rate: 0.03
+    error_log_count: 2.0
+    latency_p95_ms: 40.0
+    latency_p99_ms: 60.0
+    timeout_count: 1.0
+    downstream_error_count: 1.5
+    db_error_count: 1.0
+    cpu_cores: 0.03
+    memory_mb: 15.0
+    new_template_count: 1.0
+
+  iforest:
+    enabled: true
+    min_training_windows: 30
+    retrain_every: 20
+    contamination: 0.02
+    n_estimators: 150
+
+rca:
+  group_window_seconds: 120     # attach anomalies within 2 min of the last event
+  quiet_windows_to_resolve: 8   # resolve after 8 quiet windows (2 min)
+  settle_seconds: 30            # RCA result is "ready" after this incident age
+  lookback_seconds: 30          # evidence search starts this long before the first anomalous window
+  analysis_horizon_seconds: 180 # ...and covers at most this long after it (root cause = what started it)
+  min_errors_for_candidate: 3   # non-anomalous service joins the analysis only with >= N errors
+  shared_cause_min_services: 3  # >= N independent services degrading together -> shared cause, uncertain
+  trace_sample_size: 60
+  slow_request_ms: 2000
+  recent_deploy_seconds: 600
+  deploy_after_onset_tolerance_seconds: 10   # pods log service_started before serving: later starts cannot be the cause
+  known_good_min_requests: 200        # a version that served >= N business requests ...
+  known_good_max_error_rate: 0.10     # ... with <= 10% 5xx before a change back to it is "known good" (a restore)
+  onset_tie_seconds: 1.0
+  min_confidence: 0.5           # below: probable_source = unknown
+  weights:
+    earliest_onset: 30
+    trace_origin: 30
+    version_change: 20
+    restart_only: 5
+    leaf_service: 10
+    resource_pressure: 10
+    secondary_only: -20

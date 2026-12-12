@@ -1,0 +1,452 @@
+{
+    "analyzed_services": 6,
+    "anomaly_count": 4,
+    "service_results": [
+        {
+            "service": "api-gateway",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "severity": "critical",
+            "features": {
+                "http_error_rate_logs": {
+                    "status": "normal",
+                    "current_value": 0.0645,
+                    "historical_mean": 0.0507,
+                    "historical_std": 0.0558,
+                    "z_score": 0.2473,
+                    "percentage_change": 27.22,
+                    "history_count": 11
+                },
+                "log_error_rate": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "avg_response_time_ms": {
+                    "status": "critical",
+                    "current_value": 353.323,
+                    "historical_mean": 52.5721,
+                    "historical_std": 59.7014,
+                    "z_score": 5.0376,
+                    "percentage_change": 572.07,
+                    "history_count": 9
+                },
+                "p95_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 1080.5,
+                    "historical_mean": 328.3056,
+                    "historical_std": 425.1589,
+                    "z_score": 1.7692,
+                    "percentage_change": 229.11,
+                    "history_count": 9
+                },
+                "cpu_cores": {
+                    "status": "normal",
+                    "current_value": 0.009358,
+                    "historical_mean": 0.0088,
+                    "historical_std": 0.0006,
+                    "z_score": 0.862,
+                    "percentage_change": 6.23,
+                    "history_count": 11
+                },
+                "memory_usage_bytes": {
+                    "status": "normal",
+                    "current_value": 32468992.0,
+                    "historical_mean": 32123066.1818,
+                    "historical_std": 348229.4877,
+                    "z_score": 0.9934,
+                    "percentage_change": 1.08,
+                    "history_count": 11
+                }
+            }
+        },
+        {
+            "service": "user-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "severity": "critical",
+            "features": {
+                "http_error_rate_logs": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "log_error_rate": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "avg_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 2.533,
+                    "historical_mean": 4.4733,
+                    "historical_std": 3.3029,
+                    "z_score": -0.5875,
+                    "percentage_change": -43.38,
+                    "history_count": 9
+                },
+                "p95_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 4.0,
+                    "historical_mean": 11.1889,
+                    "historical_std": 9.4784,
+                    "z_score": -0.7585,
+                    "percentage_change": -64.25,
+                    "history_count": 9
+                },
+                "cpu_cores": {
+                    "status": "critical",
+                    "current_value": 0.008925,
+                    "historical_mean": 0.008,
+                    "historical_std": 0.0002,
+                    "z_score": 4.6579,
+                    "percentage_change": 11.49,
+                    "history_count": 11
+                },
+                "memory_usage_bytes": {
+                    "status": "normal",
+                    "current_value": 39792640.0,
+                    "historical_mean": 39051264.0,
+                    "historical_std": 1199787.9953,
+                    "z_score": 0.6179,
+                    "percentage_change": 1.9,
+                    "history_count": 11
+                }
+            }
+        },
+        {
+            "service": "product-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "severity": "normal",
+            "features": {
+                "http_error_rate_logs": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "log_error_rate": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "avg_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 2.706,
+                    "historical_mean": 3.482,
+                    "historical_std": 2.2572,
+                    "z_score": -0.3438,
+                    "percentage_change": -22.29,
+                    "history_count": 9
+                },
+                "p95_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 5.0,
+                    "historical_mean": 7.1333,
+                    "historical_std": 5.6164,
+                    "z_score": -0.3798,
+                    "percentage_change": -29.91,
+                    "history_count": 9
+                },
+                "cpu_cores": {
+                    "status": "normal",
+                    "current_value": 0.008689,
+                    "historical_mean": 0.0081,
+                    "historical_std": 0.0004,
+                    "z_score": 1.5985,
+                    "percentage_change": 7.16,
+                    "history_count": 11
+                },
+                "memory_usage_bytes": {
+                    "status": "normal",
+                    "current_value": 31199232.0,
+                    "historical_mean": 30993314.9091,
+                    "historical_std": 577899.2464,
+                    "z_score": 0.3563,
+                    "percentage_change": 0.66,
+                    "history_count": 11
+                }
+            }
+        },
+        {
+            "service": "order-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "severity": "warning",
+            "features": {
+                "http_error_rate_logs": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.013,
+                    "historical_std": 0.0289,
+                    "z_score": -0.4521,
+                    "percentage_change": -100.0,
+                    "history_count": 11
+                },
+                "log_error_rate": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "avg_response_time_ms": {
+                    "status": "warning",
+                    "current_value": 719.4,
+                    "historical_mean": 177.2572,
+                    "historical_std": 210.7959,
+                    "z_score": 2.5719,
+                    "percentage_change": 305.85,
+                    "history_count": 8
+                },
+                "p95_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 1123.4,
+                    "historical_mean": 433.375,
+                    "historical_std": 457.2781,
+                    "z_score": 1.509,
+                    "percentage_change": 159.22,
+                    "history_count": 8
+                },
+                "cpu_cores": {
+                    "status": "normal",
+                    "current_value": 0.009669,
+                    "historical_mean": 0.0088,
+                    "historical_std": 0.0007,
+                    "z_score": 1.1671,
+                    "percentage_change": 9.46,
+                    "history_count": 11
+                },
+                "memory_usage_bytes": {
+                    "status": "normal",
+                    "current_value": 56967168.0,
+                    "historical_mean": 52071330.9091,
+                    "historical_std": 4629748.8581,
+                    "z_score": 1.0575,
+                    "percentage_change": 9.4,
+                    "history_count": 11
+                }
+            }
+        },
+        {
+            "service": "payment-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "severity": "normal",
+            "features": {
+                "http_error_rate_logs": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0281,
+                    "historical_std": 0.0599,
+                    "z_score": -0.4697,
+                    "percentage_change": -100.0,
+                    "history_count": 11
+                },
+                "log_error_rate": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "avg_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 1032.5,
+                    "historical_mean": 388.1904,
+                    "historical_std": 490.9627,
+                    "z_score": 1.3123,
+                    "percentage_change": 165.98,
+                    "history_count": 8
+                },
+                "p95_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 1106.45,
+                    "historical_mean": 396.9375,
+                    "historical_std": 493.0972,
+                    "z_score": 1.4389,
+                    "percentage_change": 178.75,
+                    "history_count": 8
+                },
+                "cpu_cores": {
+                    "status": "normal",
+                    "current_value": 0.009042,
+                    "historical_mean": 0.0083,
+                    "historical_std": 0.0011,
+                    "z_score": 0.7083,
+                    "percentage_change": 9.17,
+                    "history_count": 11
+                },
+                "memory_usage_bytes": {
+                    "status": "normal",
+                    "current_value": 82718720.0,
+                    "historical_mean": 60487121.4545,
+                    "historical_std": 25859636.1899,
+                    "z_score": 0.8597,
+                    "percentage_change": 36.75,
+                    "history_count": 11
+                }
+            }
+        },
+        {
+            "service": "notification-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "severity": "warning",
+            "features": {
+                "http_error_rate_logs": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "log_error_rate": {
+                    "status": "normal",
+                    "current_value": 0.0,
+                    "historical_mean": 0.0,
+                    "historical_std": 0.0,
+                    "z_score": 0.0,
+                    "percentage_change": null,
+                    "history_count": 11
+                },
+                "avg_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 5.917,
+                    "historical_mean": 4.457,
+                    "historical_std": 1.1734,
+                    "z_score": 1.2442,
+                    "percentage_change": 32.76,
+                    "history_count": 8
+                },
+                "p95_response_time_ms": {
+                    "status": "normal",
+                    "current_value": 9.35,
+                    "historical_mean": 8.0563,
+                    "historical_std": 4.9926,
+                    "z_score": 0.2591,
+                    "percentage_change": 16.06,
+                    "history_count": 8
+                },
+                "cpu_cores": {
+                    "status": "warning",
+                    "current_value": 0.008611,
+                    "historical_mean": 0.0079,
+                    "historical_std": 0.0002,
+                    "z_score": 2.7764,
+                    "percentage_change": 8.6,
+                    "history_count": 11
+                },
+                "memory_usage_bytes": {
+                    "status": "normal",
+                    "current_value": 29954048.0,
+                    "historical_mean": 28668648.7273,
+                    "historical_std": 860177.409,
+                    "z_score": 1.4943,
+                    "percentage_change": 4.48,
+                    "history_count": 11
+                }
+            }
+        }
+    ],
+    "anomaly_events": [
+        {
+            "service": "api-gateway",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "detector": "statistical",
+            "severity": "critical",
+            "contributing_features": {
+                "avg_response_time_ms": {
+                    "status": "critical",
+                    "current_value": 353.323,
+                    "historical_mean": 52.5721,
+                    "historical_std": 59.7014,
+                    "z_score": 5.0376,
+                    "percentage_change": 572.07,
+                    "history_count": 9
+                }
+            }
+        },
+        {
+            "service": "user-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "detector": "statistical",
+            "severity": "critical",
+            "contributing_features": {
+                "cpu_cores": {
+                    "status": "critical",
+                    "current_value": 0.008925,
+                    "historical_mean": 0.008,
+                    "historical_std": 0.0002,
+                    "z_score": 4.6579,
+                    "percentage_change": 11.49,
+                    "history_count": 11
+                }
+            }
+        },
+        {
+            "service": "order-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "detector": "statistical",
+            "severity": "warning",
+            "contributing_features": {
+                "avg_response_time_ms": {
+                    "status": "warning",
+                    "current_value": 719.4,
+                    "historical_mean": 177.2572,
+                    "historical_std": 210.7959,
+                    "z_score": 2.5719,
+                    "percentage_change": 305.85,
+                    "history_count": 8
+                }
+            }
+        },
+        {
+            "service": "notification-service",
+            "window_start": "2026-12-07T11:26:00+00:00",
+            "window_end": "2026-12-07T11:26:30+00:00",
+            "detector": "statistical",
+            "severity": "warning",
+            "contributing_features": {
+                "cpu_cores": {
+                    "status": "warning",
+                    "current_value": 0.008611,
+                    "historical_mean": 0.0079,
+                    "historical_std": 0.0002,
+                    "z_score": 2.7764,
+                    "percentage_change": 8.6,
+                    "history_count": 11
+                }
+            }
+        }
+    ]
+}

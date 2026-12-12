@@ -1,0 +1,394 @@
+{
+  "run_id": "phase3-main",
+  "replayed_with_current_config": false,
+  "evaluation_window": [
+    "2026-12-08T16:17:03.142680+00:00",
+    "2026-12-08T17:10:18.871495+00:00"
+  ],
+  "normal_hours": 0.33,
+  "labels": 14,
+  "window_seconds": 15,
+  "ingestion_delay_seconds": 8,
+  "detectors": {
+    "zscore": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 17.1,
+          "median_delay_s": 12.1,
+          "delays_s": [
+            34.9,
+            12.1,
+            17.9,
+            10.3,
+            10.4
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 3,
+          "recall": 0.6,
+          "mean_delay_s": 16.0,
+          "median_delay_s": 16.2,
+          "delays_s": [
+            19.8,
+            12.1,
+            16.2
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mean_delay_s": 15.7,
+          "median_delay_s": 16.4,
+          "delays_s": [
+            19.8,
+            19.1,
+            10.3,
+            13.7
+          ]
+        }
+      },
+      "recall": 0.857,
+      "false_positive_windows": 17,
+      "false_positives_per_hour": 51.59,
+      "precision": 0.936,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:22:30+00:00",
+        "user-service@2026-12-08T16:22:30+00:00",
+        "product-service@2026-12-08T16:22:30+00:00",
+        "order-service@2026-12-08T16:22:30+00:00",
+        "api-gateway@2026-12-08T16:25:30+00:00"
+      ]
+    },
+    "mad": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 17.1,
+          "median_delay_s": 12.1,
+          "delays_s": [
+            34.9,
+            12.1,
+            17.9,
+            10.3,
+            10.4
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 20.1,
+          "median_delay_s": 19.8,
+          "delays_s": [
+            19.8,
+            12.1,
+            16.2,
+            28.5,
+            23.7
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mean_delay_s": 15.7,
+          "median_delay_s": 16.4,
+          "delays_s": [
+            19.8,
+            19.1,
+            10.3,
+            13.7
+          ]
+        }
+      },
+      "recall": 1.0,
+      "false_positive_windows": 22,
+      "false_positives_per_hour": 66.76,
+      "precision": 0.924,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:22:30+00:00",
+        "user-service@2026-12-08T16:22:30+00:00",
+        "product-service@2026-12-08T16:22:30+00:00",
+        "order-service@2026-12-08T16:22:30+00:00",
+        "api-gateway@2026-12-08T16:25:30+00:00"
+      ]
+    },
+    "ewma": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 17.1,
+          "median_delay_s": 12.1,
+          "delays_s": [
+            34.9,
+            12.1,
+            17.9,
+            10.3,
+            10.4
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 3,
+          "recall": 0.6,
+          "mean_delay_s": 16.0,
+          "median_delay_s": 16.2,
+          "delays_s": [
+            19.8,
+            12.1,
+            16.2
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mean_delay_s": 15.7,
+          "median_delay_s": 16.4,
+          "delays_s": [
+            19.8,
+            19.1,
+            10.3,
+            13.7
+          ]
+        }
+      },
+      "recall": 0.857,
+      "false_positive_windows": 25,
+      "false_positives_per_hour": 75.86,
+      "precision": 0.909,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:22:30+00:00",
+        "product-service@2026-12-08T16:22:30+00:00",
+        "order-service@2026-12-08T16:22:30+00:00",
+        "api-gateway@2026-12-08T16:25:30+00:00",
+        "order-service@2026-12-08T16:25:30+00:00"
+      ]
+    },
+    "roc": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 20.1,
+          "median_delay_s": 12.1,
+          "delays_s": [
+            49.9,
+            12.1,
+            17.9,
+            10.3,
+            10.4
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 3,
+          "recall": 0.6,
+          "mean_delay_s": 16.0,
+          "median_delay_s": 16.2,
+          "delays_s": [
+            19.8,
+            12.1,
+            16.2
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mean_delay_s": 15.7,
+          "median_delay_s": 16.4,
+          "delays_s": [
+            19.8,
+            19.1,
+            10.3,
+            13.7
+          ]
+        }
+      },
+      "recall": 0.857,
+      "false_positive_windows": 10,
+      "false_positives_per_hour": 30.35,
+      "precision": 0.906,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:22:30+00:00",
+        "product-service@2026-12-08T16:22:30+00:00",
+        "order-service@2026-12-08T16:22:30+00:00",
+        "api-gateway@2026-12-08T16:25:30+00:00",
+        "order-service@2026-12-08T16:25:30+00:00"
+      ]
+    },
+    "threshold": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 20.1,
+          "median_delay_s": 17.9,
+          "delays_s": [
+            34.9,
+            27.1,
+            17.9,
+            10.3,
+            10.4
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 20.1,
+          "median_delay_s": 19.8,
+          "delays_s": [
+            19.8,
+            12.1,
+            16.2,
+            28.5,
+            23.7
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mean_delay_s": 15.7,
+          "median_delay_s": 16.4,
+          "delays_s": [
+            19.8,
+            19.1,
+            10.3,
+            13.7
+          ]
+        }
+      },
+      "recall": 1.0,
+      "false_positive_windows": 5,
+      "false_positives_per_hour": 15.17,
+      "precision": 0.973,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:45:00+00:00",
+        "user-service@2026-12-08T16:45:00+00:00",
+        "order-service@2026-12-08T16:45:00+00:00",
+        "api-gateway@2026-12-08T16:45:15+00:00",
+        "order-service@2026-12-08T16:45:15+00:00"
+      ]
+    },
+    "iforest": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 2,
+          "recall": 0.4,
+          "mean_delay_s": 90.0,
+          "median_delay_s": 90.0,
+          "delays_s": [
+            42.1,
+            137.9
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 4,
+          "recall": 0.8,
+          "mean_delay_s": 32.3,
+          "median_delay_s": 31.6,
+          "delays_s": [
+            19.8,
+            12.1,
+            43.5,
+            53.7
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 2,
+          "recall": 0.5,
+          "mean_delay_s": 180.1,
+          "median_delay_s": 180.1,
+          "delays_s": [
+            19.8,
+            340.3
+          ]
+        }
+      },
+      "recall": 0.571,
+      "false_positive_windows": 21,
+      "false_positives_per_hour": 63.73,
+      "precision": 0.884,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:22:30+00:00",
+        "user-service@2026-12-08T16:22:30+00:00",
+        "product-service@2026-12-08T16:22:30+00:00",
+        "order-service@2026-12-08T16:22:30+00:00",
+        "payment-service@2026-12-08T16:22:30+00:00"
+      ]
+    },
+    "ensemble": {
+      "scenarios": {
+        "payment_http_500": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 17.5,
+          "median_delay_s": 12.5,
+          "delays_s": [
+            35.2,
+            12.5,
+            18.5,
+            10.7,
+            10.7
+          ]
+        },
+        "payment_latency": {
+          "runs": 5,
+          "detected": 5,
+          "recall": 1.0,
+          "mean_delay_s": 21.8,
+          "median_delay_s": 20.1,
+          "delays_s": [
+            20.1,
+            12.4,
+            16.5,
+            31.2,
+            28.8
+          ]
+        },
+        "product_db_failure": {
+          "runs": 4,
+          "detected": 4,
+          "recall": 1.0,
+          "mean_delay_s": 23.9,
+          "median_delay_s": 17.1,
+          "delays_s": [
+            20.1,
+            50.6,
+            10.6,
+            14.1
+          ]
+        }
+      },
+      "recall": 1.0,
+      "false_positive_windows": 21,
+      "false_positives_per_hour": 63.73,
+      "precision": 0.927,
+      "false_positive_examples": [
+        "api-gateway@2026-12-08T16:22:30+00:00",
+        "user-service@2026-12-08T16:22:30+00:00",
+        "product-service@2026-12-08T16:22:30+00:00",
+        "order-service@2026-12-08T16:22:30+00:00",
+        "api-gateway@2026-12-08T16:25:30+00:00"
+      ]
+    }
+  }
+}

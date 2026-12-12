@@ -1,0 +1,13 @@
+# aegisops     : the monitored e-commerce application
+# aiops-system : observability + AIOps engine + remediation engine
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aegisops
+  labels: { app.kubernetes.io/part-of: aegisops }
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aiops-system
+  labels: { app.kubernetes.io/part-of: aegisops }

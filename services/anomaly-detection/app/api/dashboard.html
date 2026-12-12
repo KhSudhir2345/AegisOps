@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AegisOps - Incidents</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#dfe3e8;
+          --high:#c0392b; --med:#d68910; --low:#2e86c1; --ok:#1e8449; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 22px; background:#1c2430; color:#fff; display:flex; gap:16px; align-items:baseline; }
+  header h1 { font-size:17px; margin:0; }
+  header span { color:#aab4c0; font-size:13px; }
+  main { display:grid; grid-template-columns: 380px 1fr; gap:16px; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  .inc { padding:10px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .inc:hover, .inc.sel { background:#eef3f8; }
+  .row { display:flex; justify-content:space-between; gap:8px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  .s-critical,.s-high { color:var(--high); border-color:var(--high); }
+  .s-medium { color:var(--med); border-color:var(--med); }
+  .s-low { color:var(--low); border-color:var(--low); }
+  .st-resolved { color:var(--ok); border-color:var(--ok); }
+  .st-escalated { color:var(--high); border-color:var(--high); }
+  .muted { color:var(--muted); font-size:12px; }
+  h2 { font-size:16px; margin:0 0 6px; } h3 { font-size:13px; margin:16px 0 6px; text-transform:uppercase; color:var(--muted); letter-spacing:.04em; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  ul { margin:4px 0; padding-left:18px; }
+  code { font-size:12px; }
+  .bar { height:8px; background:#e5e8ec; border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:#2e86c1; }
+</style>
+</head>
+<body>
+<header><h1>AegisOps - Incidents</h1><span id="status">loading...</span></header>
+<main>
+  <section class="card" style="padding:0"><div id="list"></div></section>
+  <section class="card" id="detail"><p class="muted">Select an incident.</p></section>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let selected = null;
+
+async function refresh() {
+  try {
+    const [status, incidents] = await Promise.all([
+      fetch("status").then(r => r.json()), fetch("incidents").then(r => r.json())]);
+    document.getElementById("status").textContent =
+      `platform ${status.platform} | last window ${status.last_window_end || "-"} | ` +
+      `${status.windows_processed} windows | ${status.anomalies_emitted} anomalies`;
+    document.getElementById("list").innerHTML = incidents.map(i => `
+      <div class="inc ${i.incident_id === selected ? "sel" : ""}" onclick="show('${esc(i.incident_id)}')">
+        <div class="row"><b>${esc(i.incident_id)}</b>
+          <span><span class="pill s-${esc(i.severity)}">${esc(i.severity)}</span>
+          <span class="pill st-${esc(i.status)}">${esc(i.status)}</span></span></div>
+        <div>${i.probable_source ? "Source: <b>" + esc(i.probable_source) + "</b>" : "<i>uncertain</i>"}
+          <span class="muted">(${esc(i.category)}, conf ${(+i.confidence || 0).toFixed(2)})</span></div>
+        <div class="muted">${esc(i.affected_services.join(", "))} | ${esc(i.created_at)}</div>
+      </div>`).join("") || '<p class="muted" style="padding:12px">No incidents yet.</p>';
+    if (selected) show(selected, true);
+  } catch (e) { document.getElementById("status").textContent = "API unreachable"; }
+}
+
+async function show(id, quiet) {
+  selected = id;
+  const i = await fetch("incidents/" + encodeURIComponent(id)).then(r => r.json());
+  const hyp = (i.hypotheses || []).map(h => `<tr><td>${esc(h.service)}</td><td>${h.score}</td>
+     <td><ul>${h.reasons.map(r => "<li>" + esc(r) + "</li>").join("")}</ul></td></tr>`).join("");
+  const ev = (i.evidence || []).filter(e => e.type !== "error_category").map(e =>
+     `<li><b>${esc(e.type)}</b>${e.service ? " (" + esc(e.service) + ")" : ""}: ${esc(e.detail)}</li>`).join("");
+  const facts = (i.confirmed_facts || []).map(f => "<li>" + esc(f) + "</li>").join("");
+  const tl = (i.timeline || []).map(t => `<tr><td class="muted">${esc(t.time)}</td><td>${esc(t.event)}</td>
+     <td>${esc(t.detail)}${t.actor ? ' <span class="muted">[' + esc(t.actor) + "]</span>" : ""}</td></tr>`).join("");
+  const rem = (i.remediation || []).map(r => `<tr><td class="muted">${esc(r.time)}</td><td>${esc(r.action)}</td>
+     <td>${esc(r.outcome)}</td><td>${esc(r.summary)}</td></tr>`).join("");
+  document.getElementById("detail").innerHTML = `
+    <h2>${esc(i.incident_id)} <span class="pill st-${esc(i.status)}">${esc(i.status)}</span>
+        <span class="pill s-${esc(i.severity)}">${esc(i.severity)}</span></h2>
+    <div>${esc(i.summary || "analysis pending")}</div>
+    <div class="muted">affected: ${esc((i.affected_services || []).join(", "))} | onset ${esc(i.onset)} |
+      suggested action: <b>${esc(i.suggested_action_class)}</b> ${i.mttr_seconds != null ? "| MTTR " + i.mttr_seconds + " s" : ""}</div>
+    <div class="bar" title="confidence"><div style="width:${Math.round((+i.confidence || 0) * 100)}%"></div></div>
+    <h3>Hypotheses (ranked, inferred)</h3><table><tr><th>service</th><th>points</th><th>reasons</th></tr>${hyp}</table>
+    <h3>Confirmed facts (observed)</h3><ul>${facts}</ul>
+    <h3>Evidence</h3><ul>${ev}</ul>
+    ${rem ? "<h3>Remediation</h3><table><tr><th>time</th><th>action</th><th>outcome</th><th>summary</th></tr>" + rem + "</table>" : ""}
+    <h3>Timeline</h3><table>${tl}</table>`;
+  if (!quiet) refresh();
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

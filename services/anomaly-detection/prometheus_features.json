@@ -1,0 +1,134 @@
+[
+    {
+        "window_start": "2026-12-07T09:48:30+00:00",
+        "window_end": "2026-12-07T09:49:00+00:00",
+        "collected_at": "2026-12-07T09:49:14.271318+00:00",
+        "service": "api-gateway",
+        "features": {
+            "request_count_estimated": 14.736,
+            "request_rate": 0.491195,
+            "error_count_estimated": 0.842,
+            "error_rate": 0.028068,
+            "avg_latency_ms": 149.259,
+            "p50_latency_ms": 5.941,
+            "p95_latency_ms": 44.444,
+            "cpu_cores": 0.009102,
+            "memory_usage_bytes": 31014912.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "rate_calculation_range": "5m",
+            "count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "window_start": "2026-12-07T09:48:30+00:00",
+        "window_end": "2026-12-07T09:49:00+00:00",
+        "collected_at": "2026-12-07T09:49:14.271318+00:00",
+        "service": "user-service",
+        "features": {
+            "request_count_estimated": 5.158,
+            "request_rate": 0.17193,
+            "error_count_estimated": 0.0,
+            "error_rate": 0.0,
+            "avg_latency_ms": 4.609,
+            "p50_latency_ms": 3.228,
+            "p95_latency_ms": 18.25,
+            "cpu_cores": 0.00867,
+            "memory_usage_bytes": 46903296.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "rate_calculation_range": "5m",
+            "count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "window_start": "2026-12-07T09:48:30+00:00",
+        "window_end": "2026-12-07T09:49:00+00:00",
+        "collected_at": "2026-12-07T09:49:14.271318+00:00",
+        "service": "product-service",
+        "features": {
+            "request_count_estimated": 5.263,
+            "request_rate": 0.175439,
+            "error_count_estimated": 0.0,
+            "error_rate": 0.0,
+            "avg_latency_ms": 5.052,
+            "p50_latency_ms": 2.844,
+            "p95_latency_ms": 13.75,
+            "cpu_cores": 0.008077,
+            "memory_usage_bytes": 32337920.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "rate_calculation_range": "5m",
+            "count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "window_start": "2026-12-07T09:48:30+00:00",
+        "window_end": "2026-12-07T09:49:00+00:00",
+        "collected_at": "2026-12-07T09:49:14.271318+00:00",
+        "service": "order-service",
+        "features": {
+            "request_count_estimated": 3.579,
+            "request_rate": 0.119298,
+            "error_count_estimated": 0.105,
+            "error_rate": 0.003509,
+            "avg_latency_ms": 37.46,
+            "p50_latency_ms": 4.048,
+            "p95_latency_ms": 145.0,
+            "cpu_cores": 0.009356,
+            "memory_usage_bytes": 30121984.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "rate_calculation_range": "5m",
+            "count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "window_start": "2026-12-07T09:48:30+00:00",
+        "window_end": "2026-12-07T09:49:00+00:00",
+        "collected_at": "2026-12-07T09:49:14.271318+00:00",
+        "service": "payment-service",
+        "features": {
+            "request_count_estimated": 1.263,
+            "request_rate": 0.042105,
+            "error_count_estimated": 0.105,
+            "error_rate": 0.003509,
+            "avg_latency_ms": 10.982,
+            "p50_latency_ms": 5.0,
+            "p95_latency_ms": 70.0,
+            "cpu_cores": 0.007554,
+            "memory_usage_bytes": 37396480.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "rate_calculation_range": "5m",
+            "count_type": "estimated_from_rate"
+        }
+    },
+    {
+        "window_start": "2026-12-07T09:48:30+00:00",
+        "window_end": "2026-12-07T09:49:00+00:00",
+        "collected_at": "2026-12-07T09:49:14.271318+00:00",
+        "service": "notification-service",
+        "features": {
+            "request_count_estimated": 3.789,
+            "request_rate": 0.126316,
+            "error_count_estimated": 0.0,
+            "error_rate": 0.0,
+            "avg_latency_ms": 7.35,
+            "p50_latency_ms": 3.333,
+            "p95_latency_ms": 22.0,
+            "cpu_cores": 0.008479,
+            "memory_usage_bytes": 27959296.0
+        },
+        "metadata": {
+            "feature_window_seconds": 30,
+            "rate_calculation_range": "5m",
+            "count_type": "estimated_from_rate"
+        }
+    }
+]

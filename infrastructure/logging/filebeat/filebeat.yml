@@ -1,0 +1,36 @@
+filebeat.inputs:
+  - type: filestream
+    id: docker-container-logs
+    paths:
+      - /var/lib/docker/containers/*/*-json.log
+
+    parsers:
+      - container:
+          stream: all
+          format: docker
+
+    # Low-latency shipping: the AIOps engine analyses 15 s windows, so logs
+    # must reach Elasticsearch within a few seconds.
+    prospector.scanner.check_interval: 2s
+    backoff.init: 250ms
+    backoff.max: 1s
+    close.on_state_change.inactive: 30m
+
+processors:
+  - add_docker_metadata:
+      host: "unix:///var/run/docker.sock"
+
+  - drop_event:
+      when:
+        equals:
+          container.name: "aiops-filebeat"
+
+queue.mem:
+  events: 4096
+  flush.min_events: 1
+  flush.timeout: 1s
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+logging.level: info

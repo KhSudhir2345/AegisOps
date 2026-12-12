@@ -1,0 +1,67 @@
+# LITE profile: Filebeat ships straight to the host's Elasticsearch
+# (no Logstash). Applied over aiops/20-filebeat.yaml by
+# `PROFILE=lite scripts/k8s/deploy.sh`. Same index and fields as the full pipeline.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: filebeat-config
+  namespace: aiops-system
+data:
+  filebeat.yml: |
+    filebeat.inputs:
+      - type: filestream
+        id: aegisops-pods
+        paths:
+          - /var/log/containers/*_aegisops_*.log
+        parsers:
+          - container:
+              stream: all
+              format: auto
+        prospector.scanner.check_interval: 2s
+        backoff.init: 250ms
+        backoff.max: 1s
+        prospector.scanner.symlinks: true
+        processors:
+          - add_kubernetes_metadata:
+              host: ${NODE_NAME}
+              matchers:
+                - logs_path:
+                    logs_path: "/var/log/containers/"
+    queue.mem:
+      events: 4096
+      flush.min_events: 1
+      flush.timeout: 1s
+    processors:
+      - decode_json_fields:
+          fields: ["message"]
+          target: "parsed"
+          process_array: false
+          max_depth: 10
+          add_error_key: false
+      - if:
+          has_fields: ["parsed.platform"]
+        then:
+          - rename:
+              fields: [{ from: "parsed", to: "app" }]
+          - add_fields: { target: "", fields: { log_source: application } }
+        else:
+          - if:
+              has_fields: ["parsed"]
+            then:
+              - rename:
+                  fields: [{ from: "parsed", to: "infra" }]
+              - add_fields: { target: "", fields: { log_source: infrastructure } }
+            else:
+              - add_fields: { target: "", fields: { log_source: plain } }
+      - copy_fields:
+          fields:
+            - { from: kubernetes.pod.name, to: k8s_pod }
+            - { from: kubernetes.namespace, to: k8s_namespace }
+          fail_on_error: false
+          ignore_missing: true
+    output.elasticsearch:
+      hosts: ["${ES_HOST:host.minikube.internal:9200}"]
+      index: "aiops-logs-v2-%{+yyyy.MM.dd}"
+    setup.template.enabled: false
+    setup.ilm.enabled: false
+    logging.level: info

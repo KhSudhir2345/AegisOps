@@ -1,0 +1,300 @@
+[
+  {
+    "run": "phase3-main",
+    "scenario": "payment_http_500",
+    "rep": 1,
+    "incidents": [],
+    "probable_source": null,
+    "best_candidate": null,
+    "confidence": null,
+    "category": null,
+    "affected": null,
+    "checks": {
+      "incident created": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_latency",
+    "rep": 1,
+    "incidents": [],
+    "probable_source": null,
+    "best_candidate": null,
+    "confidence": null,
+    "category": null,
+    "affected": null,
+    "checks": {
+      "incident created": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "product_db_failure",
+    "rep": 1,
+    "incidents": [
+      "INC-0006",
+      "INC-0007",
+      "INC-0005"
+    ],
+    "probable_source": "product-service",
+    "best_candidate": "product-service",
+    "confidence": 0.625,
+    "category": "dependency_failure",
+    "affected": [
+      "payment-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 95.2,
+    "first_anomaly_window_to_incident_s": 8.5,
+    "checks": {
+      "source == product-service": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_http_500",
+    "rep": 2,
+    "incidents": [
+      "INC-0009",
+      "INC-0008"
+    ],
+    "probable_source": "payment-service",
+    "best_candidate": "payment-service",
+    "confidence": 0.625,
+    "category": "service_failure",
+    "affected": [
+      "product-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 57.5,
+    "first_anomaly_window_to_incident_s": 8.4,
+    "checks": {
+      "source == payment-service": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_latency",
+    "rep": 2,
+    "incidents": [],
+    "probable_source": null,
+    "best_candidate": null,
+    "confidence": null,
+    "category": null,
+    "affected": null,
+    "checks": {
+      "incident created": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "product_db_failure",
+    "rep": 2,
+    "incidents": [
+      "INC-0011",
+      "INC-0012",
+      "INC-0010"
+    ],
+    "probable_source": null,
+    "best_candidate": "product-service",
+    "confidence": 0.384,
+    "category": "unknown",
+    "affected": [
+      "product-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 51.0,
+    "first_anomaly_window_to_incident_s": 39.9,
+    "checks": {
+      "source == product-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_http_500",
+    "rep": 3,
+    "incidents": [
+      "INC-0014",
+      "INC-0013",
+      "INC-0015"
+    ],
+    "probable_source": "product-service",
+    "best_candidate": "product-service",
+    "confidence": 0.625,
+    "category": "dependency_failure",
+    "affected": [
+      "payment-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 18.7,
+    "first_anomaly_window_to_incident_s": 8.8,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_latency",
+    "rep": 3,
+    "incidents": [],
+    "probable_source": null,
+    "best_candidate": null,
+    "confidence": null,
+    "category": null,
+    "affected": null,
+    "checks": {
+      "incident created": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "product_db_failure",
+    "rep": 3,
+    "incidents": [
+      "INC-0023",
+      "INC-0021",
+      "INC-0022"
+    ],
+    "probable_source": null,
+    "best_candidate": "api-gateway",
+    "confidence": 0.316,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 329.2,
+    "first_anomaly_window_to_incident_s": 11.9,
+    "checks": {
+      "source == product-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_http_500",
+    "rep": 4,
+    "incidents": [
+      "INC-0024"
+    ],
+    "probable_source": "api-gateway",
+    "best_candidate": "api-gateway",
+    "confidence": 0.531,
+    "category": "service_failure",
+    "affected": [
+      "payment-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 10.9,
+    "first_anomaly_window_to_incident_s": 8.6,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_latency",
+    "rep": 4,
+    "incidents": [
+      "INC-0028",
+      "INC-0026",
+      "INC-0025",
+      "INC-0027"
+    ],
+    "probable_source": null,
+    "best_candidate": "api-gateway",
+    "confidence": 0.306,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 31.4,
+    "first_anomaly_window_to_incident_s": 11.0,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "product_db_failure",
+    "rep": 4,
+    "incidents": [],
+    "probable_source": null,
+    "best_candidate": null,
+    "confidence": null,
+    "category": null,
+    "affected": null,
+    "checks": {
+      "incident created": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_http_500",
+    "rep": 5,
+    "incidents": [
+      "INC-0032",
+      "INC-0029",
+      "INC-0031",
+      "INC-0030"
+    ],
+    "probable_source": "payment-service",
+    "best_candidate": "payment-service",
+    "confidence": 0.625,
+    "category": "service_failure",
+    "affected": [
+      "product-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 55.8,
+    "first_anomaly_window_to_incident_s": 8.5,
+    "checks": {
+      "source == payment-service": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase3-main",
+    "scenario": "payment_latency",
+    "rep": 5,
+    "incidents": [
+      "INC-0034",
+      "INC-0033"
+    ],
+    "probable_source": null,
+    "best_candidate": "notification-service",
+    "confidence": 0.338,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 28.9,
+    "first_anomaly_window_to_incident_s": 13.3,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  }
+]

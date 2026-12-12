@@ -1,0 +1,84 @@
+# api-gateway: 1 replica(s). Fault injection: edit ConfigMap api-gateway-faults
+# (FAULT_ERROR_RATE, FAULT_LATENCY_MS, FAULT_CPU_BURN_MS, FAULT_DB_FAILURE,
+# FAULT_UNREADY) and `kubectl rollout restart`, or use the runtime API via
+# scripts/fault-injection/fault.py --k8s.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-faults
+  namespace: aegisops
+  labels: { app: api-gateway }
+data: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+  namespace: aegisops
+  labels: { app: api-gateway }
+spec:
+  selector: { app: api-gateway }
+  type: NodePort
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: aegisops
+  labels: { app: api-gateway, app.kubernetes.io/part-of: aegisops }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector:
+    matchLabels: { app: api-gateway }
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+        version: "1.0.0"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: api-gateway
+          image: aegisops/api-gateway:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - { name: PORT, value: "3000" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - name: POD_NAMESPACE
+              valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          envFrom:
+            - configMapRef: { name: app-config }
+            - configMapRef: { name: api-gateway-faults, optional: true }
+          readinessProbe:
+            httpGet: { path: /ready, port: 3000 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: { path: /health, port: 3000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 192Mi }

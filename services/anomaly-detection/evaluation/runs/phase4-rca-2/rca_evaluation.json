@@ -1,0 +1,267 @@
+[
+  {
+    "run": "phase4-rca-2",
+    "scenario": "payment_latency_timeouts",
+    "rep": 1,
+    "incidents": [
+      "INC-0006",
+      "INC-0005"
+    ],
+    "probable_source": null,
+    "best_candidate": "user-service",
+    "confidence": 0.219,
+    "category": "unknown",
+    "affected": [
+      "user-service",
+      "product-service",
+      "payment-service",
+      "notification-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 18.2,
+    "first_anomaly_window_to_incident_s": 11.0,
+    "invalid_host_stall": true,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "notification_only",
+    "rep": 1,
+    "incidents": [
+      "INC-0008",
+      "INC-0007"
+    ],
+    "probable_source": null,
+    "best_candidate": "order-service",
+    "confidence": 0.138,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 16.7,
+    "first_anomaly_window_to_incident_s": 8.5,
+    "invalid_host_stall": true,
+    "checks": {
+      "source == notification-service": false,
+      "not blamed ['payment-service']": true
+    },
+    "passed": false
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "unrelated_two_services",
+    "rep": 1,
+    "incidents": [
+      "INC-0009",
+      "INC-0010"
+    ],
+    "probable_source": "user-service",
+    "best_candidate": "user-service",
+    "confidence": 0.669,
+    "category": "service_failure",
+    "affected": [
+      "user-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "incident_sources": {
+      "user-service": "user-service",
+      "notification-service": null
+    },
+    "fault_to_incident_s": 13.8,
+    "first_anomaly_window_to_incident_s": 8.4,
+    "invalid_host_stall": true,
+    "checks": {
+      "separate incidents or uncertain": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "conflicting_origins",
+    "rep": 1,
+    "incidents": [
+      "INC-0011"
+    ],
+    "probable_source": null,
+    "best_candidate": "payment-service",
+    "confidence": 0.228,
+    "category": "unknown",
+    "affected": [
+      "order-service",
+      "payment-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 13.9,
+    "first_anomaly_window_to_incident_s": 8.6,
+    "invalid_host_stall": false,
+    "checks": {
+      "reported uncertain": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "payment_http_500",
+    "rep": 1,
+    "incidents": [
+      "INC-0014",
+      "INC-0015"
+    ],
+    "probable_source": null,
+    "best_candidate": "order-service",
+    "confidence": 0.194,
+    "category": "unknown",
+    "affected": [
+      "api-gateway",
+      "user-service",
+      "order-service"
+    ],
+    "fault_to_incident_s": 55.7,
+    "first_anomaly_window_to_incident_s": 52.1,
+    "invalid_host_stall": true,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "product_db_failure",
+    "rep": 1,
+    "incidents": [
+      "INC-0016"
+    ],
+    "probable_source": "api-gateway",
+    "best_candidate": "api-gateway",
+    "confidence": 0.519,
+    "category": "service_failure",
+    "affected": [
+      "api-gateway",
+      "product-service",
+      "order-service"
+    ],
+    "fault_to_incident_s": 7.1,
+    "first_anomaly_window_to_incident_s": 8.5,
+    "invalid_host_stall": true,
+    "checks": {
+      "source == product-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "payment_latency_timeouts",
+    "rep": 2,
+    "incidents": [
+      "INC-0019",
+      "INC-0020",
+      "INC-0018",
+      "INC-0021"
+    ],
+    "probable_source": null,
+    "best_candidate": "notification-service",
+    "confidence": 0.309,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 13.6,
+    "first_anomaly_window_to_incident_s": 8.4,
+    "invalid_host_stall": true,
+    "checks": {
+      "source == payment-service": false
+    },
+    "passed": false
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "notification_only",
+    "rep": 2,
+    "incidents": [
+      "INC-0022",
+      "INC-0023"
+    ],
+    "probable_source": "api-gateway",
+    "best_candidate": "api-gateway",
+    "confidence": 0.528,
+    "category": "service_failure",
+    "affected": [
+      "notification-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "fault_to_incident_s": 12.3,
+    "first_anomaly_window_to_incident_s": 8.7,
+    "invalid_host_stall": true,
+    "checks": {
+      "source == notification-service": false,
+      "not blamed ['payment-service']": true
+    },
+    "passed": false
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "unrelated_two_services",
+    "rep": 2,
+    "incidents": [
+      "INC-0024",
+      "INC-0025"
+    ],
+    "probable_source": null,
+    "best_candidate": "order-service",
+    "confidence": 0.237,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "order-service",
+      "api-gateway"
+    ],
+    "incident_sources": {
+      "user-service": "user-service",
+      "notification-service": null
+    },
+    "fault_to_incident_s": 6.6,
+    "first_anomaly_window_to_incident_s": 8.5,
+    "invalid_host_stall": true,
+    "checks": {
+      "separate incidents or uncertain": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase4-rca-2",
+    "scenario": "conflicting_origins",
+    "rep": 2,
+    "incidents": [
+      "INC-0027",
+      "INC-0029",
+      "INC-0026",
+      "INC-0028"
+    ],
+    "probable_source": null,
+    "best_candidate": "api-gateway",
+    "confidence": 0.366,
+    "category": "unknown",
+    "affected": [
+      "notification-service",
+      "api-gateway",
+      "order-service"
+    ],
+    "fault_to_incident_s": 3.7,
+    "first_anomaly_window_to_incident_s": 8.5,
+    "invalid_host_stall": true,
+    "checks": {
+      "reported uncertain": true
+    },
+    "passed": true
+  }
+]

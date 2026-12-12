@@ -1,0 +1,611 @@
+2026-12-09 16:39:12,137 INFO aiops: Warm start: 0 stored windows loaded
+2026-12-09 16:39:12,138 INFO aiops: AIOps engine started (platform=compose, window=15s, delay=8s)
+2026-12-09 16:39:12,700 INFO rca-eval: warm-up 240s
+2026-12-09 16:39:13,022 INFO aiops: window 16:38:45..16:39:00 | anomalies: none
+2026-12-09 16:39:23,496 INFO aiops: window 16:39:00..16:39:15 | anomalies: api-gateway:medium[threshold], order-service:medium[threshold]
+2026-12-09 16:39:38,331 INFO aiops: window 16:39:15..16:39:30 | anomalies: none
+2026-12-09 16:40:00,314 INFO aiops: window 16:39:30..16:39:45 | anomalies: none
+2026-12-09 16:40:08,395 INFO aiops: window 16:39:45..16:40:00 | anomalies: order-service:medium[threshold], payment-service:medium[threshold]
+2026-12-09 16:40:41,342 INFO aiops: window 16:40:00..16:40:15 | anomalies: none
+2026-12-09 16:40:41,760 INFO aiops: window 16:40:15..16:40:30 | anomalies: none
+2026-12-09 16:40:53,250 INFO aiops: window 16:40:30..16:40:45 | anomalies: none
+2026-12-09 16:41:08,247 INFO aiops: window 16:40:45..16:41:00 | anomalies: none
+2026-12-09 16:41:23,267 INFO aiops: window 16:41:00..16:41:15 | anomalies: none
+2026-12-09 16:41:38,240 INFO aiops: window 16:41:15..16:41:30 | anomalies: none
+2026-12-09 16:42:28,870 INFO aiops: window 16:41:30..16:41:45 | anomalies: none
+2026-12-09 16:42:28,942 INFO aiops: window 16:41:45..16:42:00 | anomalies: none
+2026-12-09 16:42:29,059 INFO aiops: window 16:42:00..16:42:15 | anomalies: none
+2026-12-09 16:42:38,546 INFO aiops: window 16:42:15..16:42:30 | anomalies: product-service:high[ewma+mad+zscore], notification-service:high[ewma+mad+zscore]
+2026-12-09 16:43:23,073 INFO aiops: window 16:42:30..16:42:45 | anomalies: none
+2026-12-09 16:43:23,118 INFO aiops: window 16:42:45..16:43:00 | anomalies: none
+2026-12-09 16:43:38,222 INFO aiops: window 16:43:00..16:43:15 | anomalies: none
+2026-12-09 16:43:38,280 INFO aiops: window 16:43:15..16:43:30 | anomalies: none
+2026-12-09 16:43:53,263 INFO aiops: window 16:43:30..16:43:45 | anomalies: none
+2026-12-09 16:44:21,780 INFO aiops: window 16:43:45..16:44:00 | anomalies: none
+2026-12-09 16:44:23,223 INFO aiops: window 16:44:00..16:44:15 | anomalies: none
+2026-12-09 16:44:38,648 INFO aiops: window 16:44:15..16:44:30 | anomalies: user-service:high[mad+roc+zscore], product-service:high[ewma+mad+roc+zscore], notification-service:high[mad+roc+zscore]
+2026-12-09 16:45:58,141 WARNING app.rca.analyzer: Deployment lookup failed: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+2026-12-09 16:45:58,579 INFO aiops: window 16:44:30..16:44:45 | anomalies: none
+2026-12-09 16:45:58,626 INFO aiops: window 16:44:45..16:45:00 | anomalies: none
+2026-12-09 16:51:22,772 ERROR aiops: Window processing failed
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 134, in run_forever
+    self.process_window(window_start, window_end)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 90, in process_window
+    records = self.pipeline.build(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/processing/feature_pipeline.py", line 198, in build
+    logs = self.es.fetch_logs(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 129, in fetch_logs
+    return self.search_all({"bool": {"filter": filters}}, page_size=batch_size)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 102, in search_all
+    response = self.session.post(
+        f"{self.base_url}/{self.index}/_search",
+    ...<2 lines>...
+        timeout=30,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 713, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+2026-12-09 16:51:23,391 INFO rca-eval: INJECT payment_latency_timeouts rep 1
+2026-12-09 16:51:25,007 INFO aiops: window 16:45:15..16:45:30 | anomalies: api-gateway:high[ewma+mad+threshold+zscore], user-service:high[ewma+mad+threshold+zscore], order-service:high[ewma+mad+threshold+zscore]
+2026-12-09 16:51:25,096 INFO aiops: window 16:45:30..16:45:45 | anomalies: none
+2026-12-09 16:51:25,456 INFO aiops: window 16:45:45..16:46:00 | anomalies: order-service:high[ewma+mad+roc+threshold+zscore]
+2026-12-09 16:51:25,478 INFO aiops: window 16:46:00..16:46:15 | anomalies: none
+2026-12-09 16:51:25,561 INFO aiops: window 16:46:15..16:46:30 | anomalies: none
+2026-12-09 16:51:25,610 INFO aiops: window 16:46:30..16:46:45 | anomalies: none
+2026-12-09 16:51:26,230 INFO aiops: window 16:46:45..16:47:00 | anomalies: none
+2026-12-09 16:51:38,956 INFO aiops: window 16:49:30..16:49:45 | anomalies: none
+2026-12-09 16:51:39,145 INFO aiops: window 16:49:45..16:50:00 | anomalies: none
+2026-12-09 16:51:39,429 INFO aiops: window 16:50:00..16:50:15 | anomalies: none
+2026-12-09 16:51:39,573 INFO aiops: window 16:50:15..16:50:30 | anomalies: none
+2026-12-09 16:51:39,770 INFO aiops: window 16:50:30..16:50:45 | anomalies: none
+2026-12-09 16:51:39,938 INFO aiops: window 16:50:45..16:51:00 | anomalies: none
+2026-12-09 16:51:40,098 INFO aiops: window 16:51:00..16:51:15 | anomalies: none
+2026-12-09 16:51:41,625 INFO aiops: window 16:51:15..16:51:30 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], user-service:high[ewma+iforest+mad+roc+threshold+zscore], product-service:high[ewma+iforest+mad+zscore], order-service:high[ewma+mad+roc+threshold+zscore], payment-service:high[ewma+iforest+mad+threshold+zscore], notification-service:high[ewma+mad+zscore]
+2026-12-09 16:51:56,442 INFO aiops: window 16:51:30..16:51:45 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+threshold+zscore], notification-service:critical[ewma+mad+zscore]
+2026-12-09 16:52:08,582 INFO aiops: window 16:51:45..16:52:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 16:52:23,592 INFO aiops: window 16:52:00..16:52:15 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 16:52:48,017 INFO rca-eval: CLEAR  payment_latency_timeouts rep 1
+2026-12-09 16:52:49,546 INFO aiops: window 16:52:15..16:52:30 | anomalies: api-gateway:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+threshold+zscore], payment-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 16:52:54,282 INFO aiops: window 16:52:30..16:52:45 | anomalies: api-gateway:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 16:53:08,845 INFO aiops: window 16:52:45..16:53:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+roc+threshold+zscore], notification-service:high[ewma+iforest+mad+roc+zscore]
+2026-12-09 16:53:23,495 INFO aiops: window 16:53:00..16:53:15 | anomalies: none
+2026-12-09 16:53:38,593 INFO aiops: window 16:53:15..16:53:30 | anomalies: none
+2026-12-09 16:54:07,590 INFO aiops: window 16:53:30..16:53:45 | anomalies: none
+2026-12-09 16:54:08,331 INFO aiops: window 16:53:45..16:54:00 | anomalies: none
+2026-12-09 16:54:23,603 INFO aiops: window 16:54:00..16:54:15 | anomalies: user-service:high[iforest+mad+zscore]
+2026-12-09 16:54:38,602 INFO aiops: window 16:54:15..16:54:30 | anomalies: none
+2026-12-09 16:56:07,629 ERROR aiops: Window processing failed
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 134, in run_forever
+    self.process_window(window_start, window_end)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 90, in process_window
+    records = self.pipeline.build(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/processing/feature_pipeline.py", line 198, in build
+    logs = self.es.fetch_logs(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 129, in fetch_logs
+    return self.search_all({"bool": {"filter": filters}}, page_size=batch_size)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 102, in search_all
+    response = self.session.post(
+        f"{self.base_url}/{self.index}/_search",
+    ...<2 lines>...
+        timeout=30,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 713, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+2026-12-09 16:56:15,944 INFO aiops: window 16:54:45..16:55:00 | anomalies: none
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+/usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+2026-12-09 16:56:22,093 INFO aiops: window 16:55:00..16:55:15 | anomalies: none
+2026-12-09 16:56:23,913 INFO aiops: window 16:55:15..16:55:30 | anomalies: none
+2026-12-09 16:56:24,097 INFO aiops: window 16:55:30..16:55:45 | anomalies: none
+2026-12-09 16:56:24,226 INFO aiops: window 16:55:45..16:56:00 | anomalies: none
+2026-12-09 16:56:24,362 INFO aiops: window 16:56:00..16:56:15 | anomalies: none
+2026-12-09 16:56:24,520 INFO rca-eval: INJECT notification_only rep 1
+2026-12-09 16:56:38,758 INFO aiops: window 16:56:15..16:56:30 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], product-service:high[ewma+iforest+mad+threshold+zscore], order-service:high[ewma+iforest+mad+roc+threshold+zscore], notification-service:high[ewma+mad+roc+threshold+zscore]
+2026-12-09 16:56:53,616 INFO aiops: window 16:56:30..16:56:45 | anomalies: order-service:critical[ewma+iforest+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 16:57:08,635 INFO aiops: window 16:56:45..16:57:00 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 16:57:23,531 INFO aiops: window 16:57:00..16:57:15 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 16:57:38,604 INFO aiops: window 16:57:15..16:57:30 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 16:57:39,544 INFO rca-eval: CLEAR  notification_only rep 1
+2026-12-09 16:57:53,512 INFO aiops: window 16:57:30..16:57:45 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 16:58:08,464 INFO aiops: window 16:57:45..16:58:00 | anomalies: none
+2026-12-09 16:58:23,376 INFO aiops: window 16:58:00..16:58:15 | anomalies: none
+2026-12-09 16:58:38,349 INFO aiops: window 16:58:15..16:58:30 | anomalies: none
+2026-12-09 16:58:53,296 INFO aiops: window 16:58:30..16:58:45 | anomalies: none
+2026-12-09 16:59:08,329 INFO aiops: window 16:58:45..16:59:00 | anomalies: none
+2026-12-09 16:59:23,318 INFO aiops: window 16:59:00..16:59:15 | anomalies: none
+2026-12-09 16:59:38,317 INFO aiops: window 16:59:15..16:59:30 | anomalies: none
+2026-12-09 16:59:53,542 INFO aiops: window 16:59:30..16:59:45 | anomalies: none
+2026-12-09 17:00:09,098 INFO aiops: window 16:59:45..17:00:00 | anomalies: none
+2026-12-09 17:00:09,562 INFO rca-eval: INJECT unrelated_two_services rep 1
+2026-12-09 17:00:23,491 INFO aiops: window 17:00:00..17:00:15 | anomalies: api-gateway:high[ewma+mad+roc+threshold+zscore], user-service:high[ewma+mad+roc+threshold+zscore], order-service:high[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:00:38,679 INFO aiops: window 17:00:15..17:00:30 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:00:53,545 INFO aiops: window 17:00:30..17:00:45 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], notification-service:high[ewma+mad+threshold+zscore]
+2026-12-09 17:01:08,652 INFO aiops: window 17:00:45..17:01:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:01:23,691 INFO aiops: window 17:01:00..17:01:15 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+mad+roc+threshold+zscore], notification-service:high[ewma+mad+threshold+zscore]
+2026-12-09 17:01:24,594 INFO rca-eval: CLEAR  unrelated_two_services rep 1
+2026-12-09 17:01:55,292 INFO aiops: window 17:01:15..17:01:30 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], user-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+threshold+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:01:55,658 INFO aiops: window 17:01:30..17:01:45 | anomalies: none
+2026-12-09 17:02:08,587 INFO aiops: window 17:01:45..17:02:00 | anomalies: api-gateway:medium[mad+zscore]
+2026-12-09 17:02:23,430 INFO aiops: window 17:02:00..17:02:15 | anomalies: none
+2026-12-09 17:02:38,587 INFO aiops: window 17:02:15..17:02:30 | anomalies: none
+2026-12-09 17:03:03,215 INFO aiops: window 17:02:30..17:02:45 | anomalies: none
+2026-12-09 17:03:08,309 INFO aiops: window 17:02:45..17:03:00 | anomalies: none
+2026-12-09 17:03:23,574 INFO aiops: window 17:03:00..17:03:15 | anomalies: user-service:high[ewma+mad+zscore]
+2026-12-09 17:03:38,489 INFO aiops: window 17:03:15..17:03:30 | anomalies: none
+2026-12-09 17:03:53,450 INFO aiops: window 17:03:30..17:03:45 | anomalies: none
+2026-12-09 17:04:08,339 INFO aiops: window 17:03:45..17:04:00 | anomalies: none
+2026-12-09 17:04:23,380 INFO aiops: window 17:04:00..17:04:15 | anomalies: none
+2026-12-09 17:04:38,307 INFO aiops: window 17:04:15..17:04:30 | anomalies: none
+2026-12-09 17:04:53,503 INFO aiops: window 17:04:30..17:04:45 | anomalies: none
+2026-12-09 17:05:09,034 INFO aiops: window 17:04:45..17:05:00 | anomalies: none
+2026-12-09 17:05:23,358 INFO aiops: window 17:05:00..17:05:15 | anomalies: none
+2026-12-09 17:05:24,701 INFO rca-eval: INJECT conflicting_origins rep 1
+2026-12-09 17:05:38,646 INFO aiops: window 17:05:15..17:05:30 | anomalies: order-service:high[ewma+mad+roc+zscore]
+2026-12-09 17:05:53,478 INFO aiops: window 17:05:30..17:05:45 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+mad+roc+threshold+zscore], payment-service:high[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:06:08,485 INFO aiops: window 17:05:45..17:06:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+mad+roc+threshold+zscore], payment-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:06:23,577 INFO aiops: window 17:06:00..17:06:15 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], order-service:critical[ewma+mad+roc+threshold+zscore], payment-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:06:38,567 INFO aiops: window 17:06:15..17:06:30 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:06:39,721 INFO rca-eval: CLEAR  conflicting_origins rep 1
+2026-12-09 17:06:53,544 INFO aiops: window 17:06:30..17:06:45 | anomalies: api-gateway:critical[ewma+iforest+mad+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:07:08,447 INFO aiops: window 17:06:45..17:07:00 | anomalies: none
+2026-12-09 17:07:23,409 INFO aiops: window 17:07:00..17:07:15 | anomalies: none
+2026-12-09 17:07:38,328 INFO aiops: window 17:07:15..17:07:30 | anomalies: none
+2026-12-09 17:07:53,326 INFO aiops: window 17:07:30..17:07:45 | anomalies: none
+2026-12-09 17:08:08,291 INFO aiops: window 17:07:45..17:08:00 | anomalies: none
+2026-12-09 17:08:30,741 INFO aiops: window 17:08:00..17:08:15 | anomalies: none
+2026-12-09 17:08:38,278 INFO aiops: window 17:08:15..17:08:30 | anomalies: none
+2026-12-09 17:09:49,598 INFO aiops: window 17:08:30..17:08:45 | anomalies: api-gateway:high[ewma+mad+threshold+zscore], user-service:high[ewma+mad+threshold+zscore], product-service:high[ewma+iforest+mad+threshold+zscore], order-service:high[ewma+mad+threshold+zscore]
+2026-12-09 17:09:50,053 INFO aiops: window 17:08:45..17:09:00 | anomalies: none
+2026-12-09 17:09:50,519 INFO aiops: window 17:09:00..17:09:15 | anomalies: none
+2026-12-09 17:09:50,750 INFO aiops: window 17:09:15..17:09:30 | anomalies: none
+2026-12-09 17:09:53,522 INFO aiops: window 17:09:30..17:09:45 | anomalies: none
+2026-12-09 17:10:09,138 INFO aiops: window 17:09:45..17:10:00 | anomalies: none
+2026-12-09 17:11:07,333 INFO aiops: window 17:10:00..17:10:15 | anomalies: none
+2026-12-09 17:11:07,759 INFO aiops: window 17:10:15..17:10:30 | anomalies: none
+2026-12-09 17:11:07,991 INFO aiops: window 17:10:30..17:10:45 | anomalies: none
+2026-12-09 17:11:08,671 INFO aiops: window 17:10:45..17:11:00 | anomalies: none
+2026-12-09 17:11:11,455 INFO rca-eval: INJECT payment_http_500 rep 1
+2026-12-09 17:12:07,348 INFO aiops: window 17:11:00..17:11:15 | anomalies: api-gateway:medium[iforest+mad]
+2026-12-09 17:12:08,081 INFO aiops: window 17:11:15..17:11:30 | anomalies: none
+2026-12-09 17:12:08,600 INFO aiops: window 17:11:30..17:11:45 | anomalies: none
+2026-12-09 17:12:23,362 INFO aiops: window 17:11:45..17:12:00 | anomalies: none
+2026-12-09 17:12:23,874 INFO aiops: window 17:12:00..17:12:15 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], user-service:high[ewma+mad+zscore], order-service:high[ewma+mad+roc+threshold+zscore], payment-service:high[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:12:26,473 INFO rca-eval: CLEAR  payment_http_500 rep 1
+2026-12-09 17:12:38,562 INFO aiops: window 17:12:15..17:12:30 | anomalies: api-gateway:critical[ewma+iforest+mad+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:13:05,682 INFO aiops: window 17:12:30..17:12:45 | anomalies: none
+2026-12-09 17:13:08,553 INFO aiops: window 17:12:45..17:13:00 | anomalies: none
+2026-12-09 17:13:23,606 INFO aiops: window 17:13:00..17:13:15 | anomalies: api-gateway:high[ewma+mad+zscore], order-service:high[iforest+mad+zscore]
+2026-12-09 17:13:38,407 INFO aiops: window 17:13:15..17:13:30 | anomalies: none
+2026-12-09 17:13:53,434 INFO aiops: window 17:13:30..17:13:45 | anomalies: none
+2026-12-09 17:14:08,321 INFO aiops: window 17:13:45..17:14:00 | anomalies: none
+2026-12-09 17:14:23,333 INFO aiops: window 17:14:00..17:14:15 | anomalies: none
+2026-12-09 17:15:27,149 INFO aiops: window 17:14:15..17:14:30 | anomalies: none
+2026-12-09 17:15:27,508 INFO aiops: window 17:14:30..17:14:45 | anomalies: none
+2026-12-09 17:15:28,671 INFO aiops: window 17:14:45..17:15:00 | anomalies: none
+2026-12-09 17:15:28,756 INFO aiops: window 17:15:00..17:15:15 | anomalies: none
+2026-12-09 17:15:31,453 INFO rca-eval: INJECT product_db_failure rep 1
+2026-12-09 17:15:38,617 INFO aiops: window 17:15:15..17:15:30 | anomalies: api-gateway:medium[iforest+mad]
+2026-12-09 17:15:53,551 INFO aiops: window 17:15:30..17:15:45 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], product-service:high[ewma+mad+roc+threshold+zscore], order-service:high[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:16:08,480 INFO aiops: window 17:15:45..17:16:00 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], product-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:16:23,579 INFO aiops: window 17:16:00..17:16:15 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], product-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:16:38,584 INFO aiops: window 17:16:15..17:16:30 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], product-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:16:46,469 INFO rca-eval: CLEAR  product_db_failure rep 1
+2026-12-09 17:16:53,554 INFO aiops: window 17:16:30..17:16:45 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], product-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:17:08,514 INFO aiops: window 17:16:45..17:17:00 | anomalies: api-gateway:critical[ewma+iforest+mad+zscore], product-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+zscore]
+2026-12-09 17:17:23,443 INFO aiops: window 17:17:00..17:17:15 | anomalies: none
+2026-12-09 17:17:38,511 INFO aiops: window 17:17:15..17:17:30 | anomalies: none
+2026-12-09 17:17:53,343 INFO aiops: window 17:17:30..17:17:45 | anomalies: none
+2026-12-09 17:18:21,958 INFO aiops: window 17:17:45..17:18:00 | anomalies: none
+2026-12-09 17:18:23,340 INFO aiops: window 17:18:00..17:18:15 | anomalies: none
+2026-12-09 17:18:38,494 INFO aiops: window 17:18:15..17:18:30 | anomalies: api-gateway:medium[mad+zscore]
+2026-12-09 17:18:54,120 INFO aiops: window 17:18:30..17:18:45 | anomalies: none
+2026-12-09 17:19:08,557 INFO aiops: window 17:18:45..17:19:00 | anomalies: api-gateway:medium[mad+zscore], user-service:high[ewma+mad+roc+zscore]
+2026-12-09 17:19:24,884 INFO aiops: window 17:19:00..17:19:15 | anomalies: none
+2026-12-09 17:19:38,640 INFO aiops: window 17:19:15..17:19:30 | anomalies: api-gateway:high[ewma+mad+roc+zscore], user-service:high[ewma+mad+zscore], product-service:high[ewma+mad+zscore]
+2026-12-09 17:19:53,613 INFO aiops: window 17:19:30..17:19:45 | anomalies: none
+2026-12-09 17:20:09,071 INFO aiops: window 17:19:45..17:20:00 | anomalies: none
+2026-12-09 17:20:23,362 INFO aiops: window 17:20:00..17:20:15 | anomalies: none
+2026-12-09 17:20:38,445 INFO aiops: window 17:20:15..17:20:30 | anomalies: none
+2026-12-09 17:21:04,581 INFO aiops: window 17:20:30..17:20:45 | anomalies: none
+2026-12-09 17:21:08,298 INFO aiops: window 17:20:45..17:21:00 | anomalies: none
+2026-12-09 17:21:23,608 INFO aiops: window 17:21:00..17:21:15 | anomalies: api-gateway:medium[mad+zscore]
+2026-12-09 17:21:38,534 INFO aiops: window 17:21:15..17:21:30 | anomalies: none
+2026-12-09 17:21:53,420 INFO aiops: window 17:21:30..17:21:45 | anomalies: none
+2026-12-09 17:22:08,339 INFO aiops: window 17:21:45..17:22:00 | anomalies: none
+2026-12-09 17:22:23,341 INFO aiops: window 17:22:00..17:22:15 | anomalies: none
+2026-12-09 17:22:38,335 INFO aiops: window 17:22:15..17:22:30 | anomalies: none
+2026-12-09 17:23:39,864 INFO rca-eval: INJECT payment_latency_timeouts rep 2
+2026-12-09 17:23:40,294 INFO aiops: window 17:22:30..17:22:45 | anomalies: none
+2026-12-09 17:23:40,528 INFO aiops: window 17:22:45..17:23:00 | anomalies: none
+2026-12-09 17:23:40,758 INFO aiops: window 17:23:00..17:23:15 | anomalies: none
+2026-12-09 17:23:40,894 INFO aiops: window 17:23:15..17:23:30 | anomalies: none
+2026-12-09 17:23:53,544 INFO aiops: window 17:23:30..17:23:45 | anomalies: api-gateway:medium[mad+zscore], user-service:high[ewma+iforest+mad+zscore], notification-service:high[ewma+mad+zscore]
+2026-12-09 17:24:08,718 INFO aiops: window 17:23:45..17:24:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:high[ewma+iforest+mad+roc+threshold+zscore], payment-service:high[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:24:27,720 INFO aiops: window 17:24:00..17:24:15 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+threshold+zscore], notification-service:high[ewma+mad+zscore]
+2026-12-09 17:24:38,988 INFO aiops: window 17:24:15..17:24:30 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:high[ewma+iforest+mad+roc+zscore], product-service:high[ewma+iforest+mad+roc+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+roc+threshold+zscore], notification-service:critical[ewma+mad+roc+zscore]
+2026-12-09 17:25:02,787 INFO rca-eval: CLEAR  payment_latency_timeouts rep 2
+2026-12-09 17:25:03,974 INFO aiops: window 17:24:30..17:24:45 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], payment-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:25:09,291 INFO aiops: window 17:24:45..17:25:00 | anomalies: none
+2026-12-09 17:25:23,886 INFO aiops: window 17:25:00..17:25:15 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], user-service:high[ewma+mad+zscore], order-service:high[iforest+mad+roc+threshold+zscore], payment-service:high[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:26:20,661 INFO aiops: window 17:25:15..17:25:30 | anomalies: none
+2026-12-09 17:26:20,840 INFO aiops: window 17:25:30..17:25:45 | anomalies: none
+2026-12-09 17:26:20,989 INFO aiops: window 17:25:45..17:26:00 | anomalies: none
+2026-12-09 17:26:23,282 INFO aiops: window 17:26:00..17:26:15 | anomalies: none
+2026-12-09 17:26:38,623 INFO aiops: window 17:26:15..17:26:30 | anomalies: api-gateway:high[iforest+mad+zscore], notification-service:medium[iforest+mad]
+2026-12-09 17:26:53,444 INFO aiops: window 17:26:30..17:26:45 | anomalies: none
+2026-12-09 17:27:08,514 INFO aiops: window 17:26:45..17:27:00 | anomalies: none
+2026-12-09 17:27:23,349 INFO aiops: window 17:27:00..17:27:15 | anomalies: none
+2026-12-09 17:27:38,330 INFO aiops: window 17:27:15..17:27:30 | anomalies: none
+2026-12-09 17:27:53,338 INFO aiops: window 17:27:30..17:27:45 | anomalies: none
+2026-12-09 17:30:51,328 ERROR aiops: Window processing failed
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 134, in run_forever
+    self.process_window(window_start, window_end)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 90, in process_window
+    records = self.pipeline.build(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/processing/feature_pipeline.py", line 198, in build
+    logs = self.es.fetch_logs(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 129, in fetch_logs
+    return self.search_all({"bool": {"filter": filters}}, page_size=batch_size)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 102, in search_all
+    response = self.session.post(
+        f"{self.base_url}/{self.index}/_search",
+    ...<2 lines>...
+        timeout=30,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 713, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+2026-12-09 17:30:52,304 INFO aiops: window 17:28:00..17:28:15 | anomalies: none
+2026-12-09 17:30:52,571 INFO aiops: window 17:28:15..17:28:30 | anomalies: none
+2026-12-09 17:30:53,416 INFO aiops: window 17:28:45..17:29:00 | anomalies: none
+2026-12-09 17:30:53,633 INFO aiops: window 17:29:00..17:29:15 | anomalies: none
+2026-12-09 17:30:53,847 INFO aiops: window 17:29:15..17:29:30 | anomalies: none
+2026-12-09 17:30:54,105 INFO aiops: window 17:29:30..17:29:45 | anomalies: none
+2026-12-09 17:30:54,306 INFO aiops: window 17:29:45..17:30:00 | anomalies: none
+2026-12-09 17:30:54,919 INFO aiops: window 17:30:00..17:30:15 | anomalies: none
+2026-12-09 17:30:56,499 INFO aiops: window 17:30:15..17:30:30 | anomalies: none
+2026-12-09 17:30:56,699 INFO rca-eval: INJECT notification_only rep 2
+2026-12-09 17:30:56,773 INFO aiops: window 17:30:30..17:30:45 | anomalies: none
+2026-12-09 17:31:08,842 INFO aiops: window 17:30:45..17:31:00 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], order-service:high[ewma+iforest+mad+roc+zscore], notification-service:high[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:31:23,468 INFO aiops: window 17:31:00..17:31:15 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:31:38,458 INFO aiops: window 17:31:15..17:31:30 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:31:53,522 INFO aiops: window 17:31:30..17:31:45 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:32:08,459 INFO aiops: window 17:31:45..17:32:00 | anomalies: order-service:critical[ewma+mad+roc+zscore], notification-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:32:11,718 INFO rca-eval: CLEAR  notification_only rep 2
+2026-12-09 17:32:23,645 INFO aiops: window 17:32:00..17:32:15 | anomalies: order-service:critical[ewma+mad+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:32:41,280 INFO aiops: window 17:32:15..17:32:30 | anomalies: none
+2026-12-09 17:32:53,625 INFO aiops: window 17:32:30..17:32:45 | anomalies: api-gateway:high[ewma+iforest+mad+roc+zscore], user-service:high[iforest+mad+zscore]
+2026-12-09 17:33:08,469 INFO aiops: window 17:32:45..17:33:00 | anomalies: none
+2026-12-09 17:33:23,484 INFO aiops: window 17:33:00..17:33:15 | anomalies: none
+2026-12-09 17:33:38,392 INFO aiops: window 17:33:15..17:33:30 | anomalies: none
+2026-12-09 17:33:53,538 INFO aiops: window 17:33:30..17:33:45 | anomalies: none
+2026-12-09 17:34:08,616 INFO aiops: window 17:33:45..17:34:00 | anomalies: api-gateway:high[ewma+iforest+mad+roc+threshold+zscore], order-service:medium[iforest+mad]
+2026-12-09 17:34:23,440 INFO aiops: window 17:34:00..17:34:15 | anomalies: none
+2026-12-09 17:34:38,401 INFO aiops: window 17:34:15..17:34:30 | anomalies: none
+2026-12-09 17:34:53,351 INFO aiops: window 17:34:30..17:34:45 | anomalies: none
+2026-12-09 17:36:12,123 INFO aiops: window 17:34:45..17:35:00 | anomalies: none
+2026-12-09 17:36:12,561 INFO aiops: window 17:35:00..17:35:15 | anomalies: none
+2026-12-09 17:36:14,035 INFO aiops: window 17:35:15..17:35:30 | anomalies: none
+2026-12-09 17:36:14,249 INFO aiops: window 17:35:30..17:35:45 | anomalies: none
+2026-12-09 17:36:14,522 INFO aiops: window 17:35:45..17:36:00 | anomalies: none
+2026-12-09 17:36:16,895 INFO rca-eval: INJECT unrelated_two_services rep 2
+2026-12-09 17:36:23,620 INFO aiops: window 17:36:00..17:36:15 | anomalies: api-gateway:high[ewma+iforest+mad+zscore], order-service:high[iforest+mad+zscore], notification-service:high[ewma+iforest+mad+zscore]
+2026-12-09 17:36:38,618 INFO aiops: window 17:36:15..17:36:30 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:high[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:36:53,850 INFO aiops: window 17:36:30..17:36:45 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], notification-service:high[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:37:08,654 INFO aiops: window 17:36:45..17:37:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], notification-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:37:23,761 INFO aiops: window 17:37:00..17:37:15 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], user-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+threshold+zscore], notification-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:37:31,911 INFO rca-eval: CLEAR  unrelated_two_services rep 2
+2026-12-09 17:38:03,310 WARNING app.collectors.elasticsearch_collector: Could not index document into aiops-incidents-eval: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=10)
+2026-12-09 17:38:04,377 INFO aiops: window 17:37:15..17:37:30 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:critical[ewma+mad+roc+threshold+zscore], order-service:critical[ewma+iforest+mad+roc+threshold+zscore], notification-service:critical[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:38:08,747 INFO aiops: window 17:37:30..17:37:45 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+zscore], user-service:critical[ewma+mad+threshold+zscore], order-service:critical[ewma+iforest+mad+threshold+zscore], notification-service:critical[ewma+iforest+mad+threshold+zscore]
+2026-12-09 17:38:09,058 INFO aiops: window 17:37:45..17:38:00 | anomalies: none
+2026-12-09 17:38:39,476 INFO aiops: window 17:38:00..17:38:15 | anomalies: api-gateway:high[ewma+iforest+mad+zscore]
+2026-12-09 17:38:39,775 INFO aiops: window 17:38:15..17:38:30 | anomalies: none
+2026-12-09 17:38:53,469 INFO aiops: window 17:38:30..17:38:45 | anomalies: api-gateway:high[ewma+iforest+mad+roc+zscore]
+2026-12-09 17:39:08,488 INFO aiops: window 17:38:45..17:39:00 | anomalies: none
+2026-12-09 17:39:23,526 INFO aiops: window 17:39:00..17:39:15 | anomalies: none
+2026-12-09 17:39:38,296 INFO aiops: window 17:39:15..17:39:30 | anomalies: none
+2026-12-09 17:39:53,431 INFO aiops: window 17:39:30..17:39:45 | anomalies: none
+2026-12-09 17:40:08,339 INFO aiops: window 17:39:45..17:40:00 | anomalies: none
+2026-12-09 17:40:23,450 INFO aiops: window 17:40:00..17:40:15 | anomalies: none
+2026-12-09 17:40:38,941 INFO aiops: window 17:40:15..17:40:30 | anomalies: none
+2026-12-09 17:41:07,895 INFO aiops: window 17:40:30..17:40:45 | anomalies: none
+2026-12-09 17:41:08,760 INFO aiops: window 17:40:45..17:41:00 | anomalies: none
+2026-12-09 17:41:19,849 INFO rca-eval: INJECT conflicting_origins rep 2
+2026-12-09 17:41:23,687 INFO aiops: window 17:41:00..17:41:15 | anomalies: api-gateway:high[ewma+iforest+mad+zscore], product-service:medium[mad+zscore], notification-service:medium[mad+zscore]
+2026-12-09 17:41:38,711 INFO aiops: window 17:41:15..17:41:30 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], user-service:high[ewma+mad+zscore], order-service:high[ewma+mad+roc+threshold+zscore], payment-service:high[ewma+iforest+mad+roc+threshold+zscore], notification-service:high[mad+zscore]
+2026-12-09 17:41:58,678 INFO aiops: window 17:41:30..17:41:45 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+mad+threshold+zscore]
+2026-12-09 17:42:08,764 INFO aiops: window 17:41:45..17:42:00 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+mad+threshold+zscore], notification-service:high[ewma+iforest+mad+roc+zscore]
+2026-12-09 17:42:25,458 INFO aiops: window 17:42:00..17:42:15 | anomalies: api-gateway:critical[ewma+iforest+mad+threshold+zscore], order-service:critical[ewma+mad+threshold+zscore], payment-service:critical[ewma+mad+roc+threshold+zscore]
+2026-12-09 17:43:38,439 INFO rca-eval: CLEAR  conflicting_origins rep 2
+2026-12-09 17:43:39,822 INFO aiops: window 17:42:15..17:42:30 | anomalies: api-gateway:critical[ewma+iforest+mad+roc+threshold+zscore], product-service:high[ewma+mad+roc+zscore], order-service:critical[ewma+mad+roc+threshold+zscore], payment-service:critical[ewma+mad+roc+threshold+zscore], notification-service:high[ewma+iforest+mad+roc+threshold+zscore]
+2026-12-09 17:43:39,994 INFO aiops: window 17:42:30..17:42:45 | anomalies: none
+2026-12-09 17:43:40,158 INFO aiops: window 17:42:45..17:43:00 | anomalies: none
+2026-12-09 17:43:40,423 INFO aiops: window 17:43:00..17:43:15 | anomalies: none
+2026-12-09 17:43:40,574 INFO aiops: window 17:43:15..17:43:30 | anomalies: none
+2026-12-09 17:44:05,479 INFO aiops: window 17:43:30..17:43:45 | anomalies: api-gateway:high[ewma+iforest+mad+zscore], order-service:high[iforest+mad+zscore], notification-service:high[ewma+iforest+mad+zscore]
+2026-12-09 17:44:08,402 INFO aiops: window 17:43:45..17:44:00 | anomalies: none
+2026-12-09 17:44:23,549 INFO aiops: window 17:44:00..17:44:15 | anomalies: api-gateway:high[ewma+iforest+mad+zscore], order-service:high[ewma+iforest+mad+zscore], notification-service:high[iforest+mad+zscore]
+2026-12-09 17:44:38,473 INFO aiops: window 17:44:15..17:44:30 | anomalies: none
+2026-12-09 17:44:53,463 INFO aiops: window 17:44:30..17:44:45 | anomalies: none
+2026-12-09 17:45:48,233 ERROR aiops: Window processing failed
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 134, in run_forever
+    self.process_window(window_start, window_end)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/main.py", line 90, in process_window
+    records = self.pipeline.build(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/processing/feature_pipeline.py", line 198, in build
+    logs = self.es.fetch_logs(window_start, window_end)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 129, in fetch_logs
+    return self.search_all({"bool": {"filter": filters}}, page_size=batch_size)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/app/collectors/elasticsearch_collector.py", line 102, in search_all
+    response = self.session.post(
+        f"{self.base_url}/{self.index}/_search",
+    ...<2 lines>...
+        timeout=30,
+    )
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 637, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/khsudhir/AegisOps/services/anomaly-detection/venv/lib/python3.14/site-packages/requests/adapters.py", line 713, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=30)
+2026-12-09 17:45:53,411 INFO aiops: window 17:45:00..17:45:15 | anomalies: none
+2026-12-09 17:45:53,690 INFO aiops: window 17:45:15..17:45:30 | anomalies: none
+2026-12-09 17:45:54,400 INFO aiops: window 17:45:30..17:45:45 | anomalies: none
+2026-12-09 17:46:51,428 WARNING app.collectors.elasticsearch_collector: Could not index document into aiops-anomalies-eval: HTTPConnectionPool(host='localhost', port=9200): Read timed out. (read timeout=10)

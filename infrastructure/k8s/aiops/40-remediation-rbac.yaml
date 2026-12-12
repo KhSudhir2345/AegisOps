@@ -1,0 +1,41 @@
+# Phase 5.3 least-privilege RBAC for the remediation engine.
+# A dedicated ServiceAccount bound by a NAMESPACED Role in the application
+# namespace only. No cluster-admin, no secrets, nothing outside aegisops.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: remediation-engine
+  namespace: aiops-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: remediation-engine
+  namespace: aegisops
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "patch"]          # rollback (template patch), rollout restart
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    verbs: ["get", "patch"]                  # bounded scaling
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list"]                   # find the previous revision
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "delete"]         # replace one unhealthy pod
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: remediation-engine
+  namespace: aegisops
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: remediation-engine
+subjects:
+  - kind: ServiceAccount
+    name: remediation-engine
+    namespace: aiops-system

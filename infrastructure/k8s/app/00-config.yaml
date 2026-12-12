@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+  namespace: aegisops
+type: Opaque
+stringData:
+  DB_USER: aiops_user
+  DB_PASSWORD: aiops_password
+  POSTGRES_USER: aiops_user
+  POSTGRES_PASSWORD: aiops_password
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: aegisops
+data:
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_NAME: aiops_db
+  DEPLOY_ENV: k8s
+  LOG_LEVEL: info
+  # Development-only runtime fault API (PUT/DELETE /admin/faults). Faults
+  # themselves are all off unless set in the per-service *-faults ConfigMap.
+  FAULT_ADMIN_ENABLED: "true"
+  USER_SERVICE_URL: http://user-service:3001
+  PRODUCT_SERVICE_URL: http://product-service:3002
+  PAYMENT_SERVICE_URL: http://payment-service:3003
+  NOTIFICATION_SERVICE_URL: http://notification-service:3004
+  ORDER_SERVICE_URL: http://order-service:3005
+  PAYMENT_PROCESSING_MS: "50"

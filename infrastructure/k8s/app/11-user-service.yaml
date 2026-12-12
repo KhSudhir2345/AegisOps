@@ -1,0 +1,83 @@
+# user-service: 1 replica(s). Fault injection: edit ConfigMap user-service-faults
+# (FAULT_ERROR_RATE, FAULT_LATENCY_MS, FAULT_CPU_BURN_MS, FAULT_DB_FAILURE,
+# FAULT_UNREADY) and `kubectl rollout restart`, or use the runtime API via
+# scripts/fault-injection/fault.py --k8s.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-service-faults
+  namespace: aegisops
+  labels: { app: user-service }
+data: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: aegisops
+  labels: { app: user-service }
+spec:
+  selector: { app: user-service }
+  ports:
+    - port: 3001
+      targetPort: 3001
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  namespace: aegisops
+  labels: { app: user-service, app.kubernetes.io/part-of: aegisops }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  selector:
+    matchLabels: { app: user-service }
+  template:
+    metadata:
+      labels:
+        app: user-service
+        version: "1.0.0"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3001"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: user-service
+          image: aegisops/user-service:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3001
+          env:
+            - { name: PORT, value: "3001" }
+            - name: POD_NAME
+              valueFrom: { fieldRef: { fieldPath: metadata.name } }
+            - name: POD_NAMESPACE
+              valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          envFrom:
+            - configMapRef: { name: app-config }
+            - secretRef: { name: db-credentials }
+            - configMapRef: { name: user-service-faults, optional: true }
+          readinessProbe:
+            httpGet: { path: /ready, port: 3001 }
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: { path: /health, port: 3001 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 192Mi }

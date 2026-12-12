@@ -1,0 +1,34 @@
+# AIOps engine (Phase 3 anomaly detection + Phase 4 RCA) for the Docker
+# Compose deployment. Dashboard/API: http://localhost:8000
+#   docker compose -f docker-compose.aiops.yml up -d --build
+# (Phase 5 remediation needs Kubernetes: see infrastructure/k8s/.)
+services:
+  aiops-engine:
+    build:
+      context: ./services/anomaly-detection
+    container_name: aiops-engine
+    restart: unless-stopped
+    environment:
+      DEPLOY_ENV: compose
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      PROMETHEUS_URL: http://prometheus:9090
+      DATA_DIR: /data
+    ports:
+      - "8000:8000"
+    volumes:
+      - aiops_engine_data:/data
+    networks:
+      - aegisops-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  aiops_engine_data:
+
+networks:
+  aegisops-network:
+    external: true
+    name: aegisops_default

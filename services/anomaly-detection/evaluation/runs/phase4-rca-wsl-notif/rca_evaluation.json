@@ -1,0 +1,50 @@
+[
+  {
+    "run": "phase4-rca-wsl-notif",
+    "scenario": "notification_only",
+    "rep": 1,
+    "incidents": [
+      "INC-0001"
+    ],
+    "probable_source": "notification-service",
+    "best_candidate": "notification-service",
+    "confidence": 0.875,
+    "category": "service_failure",
+    "affected": [
+      "notification-service",
+      "order-service"
+    ],
+    "fault_to_incident_s": 15.0,
+    "first_anomaly_window_to_incident_s": 8.2,
+    "invalid_host_stall": false,
+    "checks": {
+      "source == notification-service": true,
+      "not blamed ['payment-service']": true
+    },
+    "passed": true
+  },
+  {
+    "run": "phase4-rca-wsl-notif",
+    "scenario": "notification_only",
+    "rep": 2,
+    "incidents": [
+      "INC-0002"
+    ],
+    "probable_source": "notification-service",
+    "best_candidate": "notification-service",
+    "confidence": 0.875,
+    "category": "service_failure",
+    "affected": [
+      "notification-service",
+      "order-service"
+    ],
+    "fault_to_incident_s": 15.0,
+    "first_anomaly_window_to_incident_s": 8.3,
+    "invalid_host_stall": false,
+    "checks": {
+      "source == notification-service": true,
+      "not blamed ['payment-service']": true
+    },
+    "passed": true
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "index_patterns": ["aiops-logs-v2-*"],
+  "priority": 200,
+  "template": {
+    "settings": { "number_of_replicas": 0 },
+    "mappings": {
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "log_source": { "type": "keyword" },
+        "k8s_pod": { "type": "keyword" },
+        "k8s_namespace": { "type": "keyword" },
+        "infra": { "type": "object", "enabled": false },
+        "app": {
+          "properties": {
+            "service": { "type": "keyword" },
+            "version": { "type": "keyword" },
+            "pod": { "type": "keyword" },
+            "node": { "type": "keyword" },
+            "namespace": { "type": "keyword" },
+            "platform": { "type": "keyword" },
+            "event_type": { "type": "keyword" },
+            "downstream_service": { "type": "keyword" },
+            "downstream_status": { "type": "integer" },
+            "level": { "type": "integer" },
+            "time": { "type": "date", "format": "epoch_millis" },
+            "started_at": { "type": "date" },
+            "msg": { "type": "text", "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } } },
+            "responseTime": { "type": "float" },
+            "req": {
+              "properties": {
+                "id": { "type": "keyword" },
+                "method": { "type": "keyword" },
+                "url": { "type": "keyword" }
+              }
+            },
+            "res": { "properties": { "statusCode": { "type": "integer" } } },
+            "err": {
+              "properties": {
+                "message": { "type": "text", "fields": { "keyword": { "type": "keyword", "ignore_above": 512 } } },
+                "code": { "type": "keyword" },
+                "type": { "type": "keyword" }
+              }
+            },
+            "faults": { "type": "object", "enabled": false },
+            "checks": { "type": "object", "enabled": false }
+          }
+        }
+      }
+    }
+  }
+}
